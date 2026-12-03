@@ -7,19 +7,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Close unclosed img tags from previous edit
+      - name: Force gallery images visible (Squarespace fade never runs on static clone)
         run: |
           python3 - <<'EOF'
-          import glob, re
+          import glob
+          RULE = '#gallery-1 .thumb-image{opacity:1 !important}'
           for path in sorted(glob.glob('*.html')):
               s = open(path, encoding='utf-8').read()
-              fixed = re.sub(r'(<img\b[^>]+)(?=\n)', r'\1/>', s)
-              if fixed != s:
-                  open(path, 'w', encoding='utf-8').write(fixed)
-                  print('updated', path, '-', s.count('<img'), 'imgs')
+              if RULE in s or '.thumb-image{opacity' in s:
+                  print('already patched', path); continue
+              assert '</head>' in s, path
+              s = s.replace('</head>', '<style>' + RULE + '</style></head>', 1)
+              open(path, 'w', encoding='utf-8').write(s)
+              print('patched', path)
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.html
-          git diff --cached --quiet || git commit -m "Close img tags left unclosed by previous edit"
+          git diff --cached --quiet || git commit -m "Keep gallery images visible on static clone"
           git push
