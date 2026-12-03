@@ -7,22 +7,80 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Force gallery images visible (Squarespace fade never runs on static clone)
+      - name: Tile-fit CSS + gallery/studio lightbox
         run: |
           python3 - <<'EOF'
           import glob
-          RULE = '#gallery-1 .thumb-image{opacity:1 !important}'
+          OLD_CSS = '<style>#gallery-1 .thumb-image{opacity:1 !important}</style>'
+          NEW_CSS = ('<style>#gallery-1 .image-slide-anchor{position:relative;overflow:hidden}'
+                     '#gallery-1 .thumb-image{opacity:1 !important;position:absolute !important;'
+                     'top:0 !important;left:0 !important;width:100% !important;height:100% !important;'
+                     'object-fit:cover !important}</style>')
+          LIGHTBOX = """<script>
+          (function(){
+          if (window.__npLightbox) return; window.__npLightbox = 1;
+          var ov = null, im = null, idx = 0, list = [];
+          function ensure(){
+            if (ov) return;
+            ov = document.createElement('div');
+            ov.id = 'np-lightbox';
+            ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,10,.93);z-index:2147483000;display:none;align-items:center;justify-content:center;cursor:zoom-out';
+            im = document.createElement('img');
+            im.style.cssText = 'max-width:94vw;max-height:94vh;object-fit:contain';
+            ov.appendChild(im);
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e){ if (!im.contains(e.target)) close(); });
+          }
+          function close(){ ov.style.display = 'none'; im.src = ''; }
+          function open(items, i){
+            list = items; idx = i; ensure();
+            im.src = list[idx]; ov.style.display = 'flex';
+          }
+          function galleryItems(){ return [].slice.call(document.querySelectorAll('#gallery-1 a.image-slide-anchor[href]')).map(function(a){ return a.href; }); }
+          function studioItems(){ return [].slice.call(document.querySelectorAll('#studio .sqs-gallery-block-slide img.thumb-image')).map(function(i){ return i.getAttribute('data-src') || i.currentSrc || i.src; }); }
+          document.addEventListener('click', function(e){
+            var a = e.target.closest ? e.target.closest('#gallery-1 a.image-slide-anchor[href]') : null;
+            if (a){
+              e.preventDefault(); e.stopImmediatePropagation();
+              var items = galleryItems();
+              open(items, Math.max(0, items.indexOf(a.href)));
+              return;
+            }
+            var t = e.target;
+            if (t && t.tagName === 'IMG' && t.classList.contains('thumb-image') && t.closest('#studio') && !t.closest('.sqs-gallery-design-strip') && t.closest('.sqs-gallery-block-slide')){
+              e.preventDefault(); e.stopImmediatePropagation();
+              var items = studioItems();
+              var src = t.getAttribute('data-src') || t.currentSrc || t.src;
+              open(items, Math.max(0, items.indexOf(src)));
+            }
+          }, true);
+          document.addEventListener('keydown', function(e){
+            if (!ov || ov.style.display !== 'flex' || !list.length) return;
+            if (e.key === 'Escape'){ close(); }
+            else if (e.key === 'ArrowRight'){ idx = (idx + 1) % list.length; im.src = list[idx]; }
+            else if (e.key === 'ArrowLeft'){ idx = (idx - 1 + list.length) % list.length; im.src = list[idx]; }
+          });
+          })();
+          </script>"""
           for path in sorted(glob.glob('*.html')):
               s = open(path, encoding='utf-8').read()
-              if RULE in s or '.thumb-image{opacity' in s:
-                  print('already patched', path); continue
-              assert '</head>' in s, path
-              s = s.replace('</head>', '<style>' + RULE + '</style></head>', 1)
-              open(path, 'w', encoding='utf-8').write(s)
-              print('patched', path)
+              changed = []
+              if 'image-slide-anchor{position:relative' not in s:
+                  if OLD_CSS in s:
+                      s = s.replace(OLD_CSS, NEW_CSS, 1); changed.append('tile-fit-css')
+                  else:
+                      raise SystemExit('unexpected gallery style state in ' + path)
+              if 'np-lightbox' not in s:
+                  assert '<head>' in s, path
+                  s = s.replace('<head>', '<head>' + LIGHTBOX, 1); changed.append('lightbox')
+              if changed:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  print('patched', path, changed)
+              else:
+                  print('already done', path)
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.html
-          git diff --cached --quiet || git commit -m "Keep gallery images visible on static clone"
+          git diff --cached --quiet || git commit -m "Gallery + studio lightbox, tile-fit CSS"
           git push
