@@ -7,38 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove redundant src from lazy images outside gallery
+      - name: Close unclosed img tags from previous edit
         run: |
           python3 - <<'EOF'
           import glob, re
-          def strip_src(m):
-              tag = m.group(0)
-              if 'data-load="false"' not in tag:
-                  return tag
-              src = re.search(r'\ssrc="([^"]*)"\s*/>$', tag)
-              ds = re.search(r'\bdata-src="([^"]*)"', tag)
-              if src and ds and ds.group(1) == src.group(1):
-                  return tag.replace(src.group(0), '', 1)
-              return tag
-          def fix_page(s):
-              start = s.find('id="gallery-1"')
-              if start == -1:
-                  return s
-              sec_open = s.rfind('<section', 0, start)
-              sec_end = s.find('</section>', start) + len('</section>')
-              head, sec, tail = s[:sec_open], s[sec_open:sec_end], s[sec_end:]
-              head = re.sub(r'<img[^>]*>', strip_src, head)
-              tail = re.sub(r'<img[^>]*>', strip_src, tail)
-              return head + sec + tail
           for path in sorted(glob.glob('*.html')):
               s = open(path, encoding='utf-8').read()
-              fixed = fix_page(s)
+              fixed = re.sub(r'(<img\b[^>]+)(?=\n)', r'\1/>', s)
               if fixed != s:
                   open(path, 'w', encoding='utf-8').write(fixed)
-                  print('updated', path)
+                  print('updated', path, '-', s.count('<img'), 'imgs')
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.html
-          git diff --cached --quiet || git commit -m "Remove redundant src from lazy images outside gallery section"
+          git diff --cached --quiet || git commit -m "Close img tags left unclosed by previous edit"
           git push
