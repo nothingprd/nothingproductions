@@ -1,0 +1,28 @@
+name: Restructure
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/restructure.yml']
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files into place
+        run: |
+          set -e
+          shopt -s nullglob
+          move() { local dest=$1; shift; for f in "$@"; do if [ -e "$f" ]; then mkdir -p "$dest"; git mv "$f" "$dest/"; fi; done; }
+          move assets/misc *.mp3 *.eot *.woff *.woff2 *.ttf index
+          move assets/css *.css
+          move assets/js *.js
+          if [ -e ui-icons.svg ]; then mkdir -p assets; git mv ui-icons.svg assets/; fi
+          move assets/universal block-indicator-dark.png icon-searchqueries-20-dark.png icon-searchqueries-20-light.png
+          move assets/img *.jpg *.jpeg *.png *.ico *.gif *.svg
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then git commit -m "Restructure assets into folders"; git push; else echo "nothing to move"; fi
