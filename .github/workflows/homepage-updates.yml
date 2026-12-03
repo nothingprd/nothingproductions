@@ -7,17 +7,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Repair contact form tag
+      - name: Swap IG embed; fix spacing, line-height, duplicate heading, gallery images
         run: |
           python3 - <<'EOF'
-          s = open('index.html').read()
-          broken = '<form action="https://formsubmit.co/nothingprd@gmail.com"\n<input type="hidden" name="_next" value="https://nothingproductions.xyz/thankyou.html"> class="np-form2" method="POST">'
-          fixed = '<form action="https://formsubmit.co/nothingprd@gmail.com" class="np-form2" method="POST">\n<input type="hidden" name="_next" value="https://nothingproductions.xyz/thankyou.html">'
-          assert broken in s, 'pattern not found'
-          open('index.html','w').write(s.replace(broken, fixed))
+          import glob, re
+          dup = '<h3 style="margin-bottom:16px;">How can I help?</h3>\n'
+          style = '<style>.np-contact-block{white-space:normal}.np-contact-block form{margin-top:8px}.sqs-html-content p:not(:empty){line-height:1.6}</style></head>'
+          def add_src(m):
+              tag, src = m.group(1), m.group(2)
+              if re.search(r'(?<!data-)src="', tag):
+                  return m.group(0)
+              return tag + ' src="' + src + '"' + m.group(3)
+          for path in sorted(glob.glob('*.html')):
+              s = open(path, encoding='utf-8').read()
+              orig = s
+              s = s.replace(dup, '')
+              s = s.replace('instagram.com/reel/Da0wXbfJwRT', 'instagram.com/p/DfXktHzJ0lt')
+              if 'sqs-html-content p:not(:empty)' not in s:
+                  s = s.replace('</head>', style, 1)
+              s = re.sub(r'(<img\b[^>]*?\bdata-src="([^"]*)"[^>]*?)(/?>)', add_src, s)
+              if s != orig:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  print('updated', path)
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git diff --cached --quiet || git commit -m "Repair contact form tag"
+          git add *.html
+          git diff --cached --quiet || git commit -m "Swap Julian IG embed; fix paragraph line-height and contact spacing; remove duplicate heading; gallery images load without JS"
           git push
