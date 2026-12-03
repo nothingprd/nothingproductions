@@ -1,0 +1,16 @@
+# Nothing Productions
+
+> Full-service recording studio and music production company in the Boston area, run by producer Dave Eastman in a renovated barn live room.
+
+## Pages
+- [Home / About](https://www.nothingproductions.xyz/new-index): One-page overview — studio, music, gear, testimonials, contact.
+- [Outboard Gear](https://www.nothingproductions.xyz/outboard-gear-index): Full outboard list — API 1608, Pultec, Neve, FMR, Universal Audio, more.
+- [Gear & Rooms](https://www.nothingproductions.xyz/new-index-1): Monitors, console, preamps, compressors, EQs.
+- [Software](https://www.nothingproductions.xyz/software-index): Pro Tools and plugin list.
+- [Loud Like Livi gallery](https://www.nothingproductions.xyz/olivia-index): Photo gallery from live sessions.
+
+## What we do
+Tracking, overdubs, mixing, and full production projects. Engineered personally by Dave Eastman.
+
+## Contact
+nothingprd@gmail.com · Book via the contact form. Located Greater Boston area.
