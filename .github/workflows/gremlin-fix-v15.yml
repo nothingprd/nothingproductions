@@ -1,0 +1,129 @@
+name: "Gremlin fix v15 - viewport, canonical, h1 demotion, dead markup, sitemap, robots"
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gremlin-fix-v15:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply gremlin fix v15 (idempotent)
+        run: |
+          python3 - <<'PYEOF'
+          import io
+          import re
+
+          APEX = 'https://nothingproductions.xyz'
+          FAVICON = '/assets/img/002_01_nothingp_logo_black.png-a1e06c75.png'
+
+          def load(f):
+              return io.open(f, encoding='utf-8').read()
+
+          def save(f, s):
+              io.open(f, 'w', encoding='utf-8').write(s)
+
+          H1_STYLE = re.compile(r'<h1( style="text-align: ?center; ?white-space: ?pre-wrap;?")>(.*?)</h1>', re.S)
+
+          def fix_thankyou():
+              s = load('thankyou.html')
+              if 'rel="canonical"' in s and 'name="description"' in s:
+                  print('thankyou.html: already has meta')
+                  return
+              add = ''
+              if 'rel="canonical"' not in s:
+                  add += '<link href="%s/thankyou.html" rel="canonical"/>' % APEX
+              if 'name="description"' not in s:
+                  add += '<meta name="description" content="Thank you for reaching out to Nothing Productions - we will get back to you shortly."/>'
+              s = s.replace('</title>', '</title>' + add, 1)
+              save('thankyou.html', s)
+              print('thankyou.html: canonical + description added')
+
+          def fix_page(fname, canonical, demote_h1=True):
+              s = load(fname)
+              orig = s
+              changes = []
+              nv = s.count('content="initial-scale=1"')
+              if nv:
+                  s = s.replace('<meta content="initial-scale=1" name="viewport"/>',
+                                '<meta content="width=device-width, initial-scale=1" name="viewport"/>')
+                  changes.append('viewport fixed')
+              n_pre = s.count('<link href="./assets/img/index" rel="preconnect"/>')
+              if n_pre:
+                  s = s.replace('<link href="./assets/img/index" rel="preconnect"/>', '')
+                  changes.append('junk preconnect removed')
+              if '<link href="%s" rel="canonical"/>' % APEX not in s:
+                  s = re.sub(r'<link href="https://www\.nothingproductions\.xyz" rel="canonical"/>',
+                             '<link href="%s" rel="canonical"/>' % canonical, s)
+                  changes.append('canonical set')
+              if 'property="og:url"' in s:
+                  s = s.replace('<meta content="https://www.nothingproductions.xyz" property="og:url"/>',
+                                '<meta content="%s" property="og:url"/>' % canonical)
+              n_www = s.count('https://www.nothingproductions.xyz')
+              if n_www:
+                  s = s.replace('https://www.nothingproductions.xyz', APEX)
+                  changes.append('www->apex refs x%d' % n_www)
+              if 'rel="icon"' not in s:
+                  s = s.replace('<meta content="width=device-width, initial-scale=1" name="viewport"/>',
+                                '<meta content="width=device-width, initial-scale=1" name="viewport"/>\n<link rel="icon" type="image/png" href="%s"/>' % FAVICON, 1)
+                  changes.append('favicon link added')
+              if demote_h1:
+                  n_h1 = len(H1_STYLE.findall(s))
+                  if n_h1:
+                      s = H1_STYLE.sub(lambda m: '<h2 style="text-align:center;white-space:pre-wrap;font-size:38px;line-height:1.3em;letter-spacing:.08em;color:#2b2b2b">' + m.group(2) + '</h2>', s)
+                      changes.append('section h1->h2 x%d' % n_h1)
+              n_search = s.count('<div class="Header-search"')
+              if n_search:
+                  new_s = re.sub(r'<div class="Header-search"[^>]*>\s*<form action="/search".*?</form>\s*</div>', '', s, flags=re.S)
+                  if len(new_s) != len(s):
+                      s = new_s
+                      changes.append('dead search form removed')
+              if s == orig:
+                  print(fname + ': no changes (already clean)')
+                  return
+              for c in changes:
+                  print(fname + ': ' + c)
+              assert 'href="https://www.nothingproductions.xyz" rel="canonical"' not in s
+              assert 'content="initial-scale=1" name="viewport"' not in s
+              assert 'action="/search"' not in s, fname + ': search form still present'
+              save(fname, s)
+
+          def fix_sitemap():
+              urls = ['/', '/new-index', '/new-index-1', '/new-index-2',
+                      '/outboard-gear-index', '/software-index', '/olivia-index']
+              body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+              for u in urls:
+                  body += '<url><loc>%s%s</loc></url>\n' % (APEX, u)
+              body += '</urlset>\n'
+              old = load('sitemap.xml')
+              if old == body:
+                  print('sitemap.xml: no changes')
+                  return
+              save('sitemap.xml', body)
+              print('sitemap.xml: rewritten on apex domain')
+
+          def fix_robots():
+              body = 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % APEX
+              old = load('robots.txt')
+              if old == body:
+                  print('robots.txt: no changes')
+                  return
+              save('robots.txt', body)
+              print('robots.txt: sitemap URL moved to apex')
+
+          fix_page('index.html', APEX + '/')
+          fix_page('new-index.html', APEX + '/new-index.html')
+          fix_thankyou()
+          fix_sitemap()
+          fix_robots()
+          print('DONE v15')
+
+          PYEOF
+          git config user.name "littlebird-bot"
+          git config user.email "littlebird@users.noreply.github.com"
+          git add index.html new-index.html thankyou.html sitemap.xml robots.txt
+          git diff --cached --quiet && echo "Nothing to commit" || git commit -m "Gremlin fix v15: mobile viewport, apex canonical/og/og:image + sitemap/robots, section h1->h2 (look preserved), dead search form removed, thankyou meta"
+          git push
