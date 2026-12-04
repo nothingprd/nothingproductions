@@ -1,174 +1,117 @@
-name: Homepage updates
-on: workflow_dispatch
+name: Hero fix - capped hero, buzz headline, Reach Out CTA
+on:
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  update:
+  hero-fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild studio section (glass boxes, full-width slideshows)
-        run: |
-          python3 - <<'EOF'
-          import glob, re
-          NEW = """<section class="Index-page Index-page--has-image np-studio-v2" id="studio">
-          <style>
-          .np-studio-v2{
-            position:relative;
-            padding:90px 24px 110px;
-            font-family:"futura-pt","Futura","Century Gothic",sans-serif;
-            color:#fff;
-            background:
-              linear-gradient(rgba(6,20,40,.45), rgba(6,20,40,.55)),
-              url("./assets/img/A7S00186.jpg") center / cover no-repeat fixed;
-          }
-          .np-studio-v2 .np-wrap{max-width:760px;margin:0 auto}
-          .np-studio-v2 .np-kicker{text-align:center;font-size:13px;letter-spacing:.42em;color:#ffc414;text-transform:uppercase;margin-bottom:14px}
-          .np-studio-v2 h2.np-title{text-align:center;font-size:clamp(34px,5vw,44px);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
-          .np-studio-v2 .np-rule{width:64px;height:3px;background:#f8821b;margin:0 auto 44px;border:none;border-radius:2px}
-          .np-studio-v2 .np-box{background:rgba(6,25,55,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:30px 36px;margin:0 auto 26px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
-          .np-studio-v2 .np-box p{font-size:19px;line-height:1.6;text-align:left;font-weight:400;margin:0}
-          .np-studio-v2 .np-intro p + p{margin-top:14px}
-          .np-studio-v2 .np-room{margin-bottom:44px}
-          .np-studio-v2 .np-slide{position:relative;width:100%;height:440px;border-radius:12px;overflow:hidden;margin:0 auto 26px;box-shadow:0 12px 40px rgba(0,0,0,.45);cursor:zoom-in}
-          .np-studio-v2 .np-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-          .np-studio-v2 .np-slide img.np-on{opacity:1}
-          .np-studio-v2 .np-dots{position:absolute;right:18px;bottom:16px;display:flex;gap:8px;z-index:2}
-          .np-studio-v2 .np-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
-          .np-studio-v2 .np-dots span.np-on{background:#fff}
-          .np-studio-v2 .np-box h3{color:#f8821b;font-size:27px;font-weight:500;letter-spacing:.02em;margin:0 0 14px}
-          .np-studio-v2 .np-box h3 .np-c{color:#ffc414}
-          .np-studio-v2 .np-features p{margin-bottom:18px}
-          .np-studio-v2 .np-features p:last-child{margin-bottom:0}
-          .np-studio-v2 .np-features b{color:#fff;font-weight:600}
-          .np-studio-v2 .np-features b::after{content:":";color:#ffc414}
-          .np-studio-v2 .np-features .np-parking{font-weight:600;letter-spacing:.02em}
-          .np-lightbox{position:fixed;inset:0;background:rgba(10,10,10,.93);z-index:2147483000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
-          .np-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain}
-          @media (max-width:640px){
-            .np-studio-v2{padding:64px 14px 80px}
-            .np-studio-v2 .np-box{padding:24px 22px}
-            .np-studio-v2 .np-slide{height:260px}
-          }
-          </style>
-          <div class="np-wrap">
-            <p class="np-kicker">The Space</p>
-            <h2 class="np-title">Studio</h2>
-            <hr class="np-rule">
-            <div class="np-box np-intro">
-              <p>Designed in conjunction with Lou Clark of Sonic Space and Rob Pemberton of Audire Designs, we built a space that feels like a creative destination.</p>
-              <p>Great acoustics, deep flexibility and a laid back vibe - Nothing Productions is all about getting great work done in a comfortable and creative environment.</p>
-            </div>
-            <div class="np-room">
-              <div class="np-slide" data-full="0">
-                <img src="./assets/img/A7S00268.jpg" alt="Control Room">
-                <img src="./assets/img/A7S00271.jpg" alt="Control Room detail">
-                <img src="./assets/img/A7S00272.jpg" alt="Control Room outboard gear">
-                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
-              </div>
-              <div class="np-box">
-                <h3>Control Room<span class="np-c">:</span></h3>
-                <p>The heart of the studio. Featuring a 24 channel Speck Lilo board, flexible outboard gear collection including an integrated guitar pedal mixing system, a patch bay that allows for incredible signal routing flexibility and innovative monitoring system from Genelec. Designed for workflow and total creative confidence.</p>
-              </div>
-            </div>
-            <div class="np-room">
-              <div class="np-slide" data-full="0">
-                <img src="./assets/img/A7S00324.jpg" alt="Live Room A">
-                <img src="./assets/img/A7S00329.jpg" alt="Live Room A tracking">
-                <img src="./assets/img/IMG_0416.jpg" alt="Live Room A lights">
-                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
-              </div>
-              <div class="np-box">
-                <h3>Live Room A<span class="np-c">:</span></h3>
-                <p>A comfortable space for up to 4 people with gear. Acoustics that can change from dead to live, a decoupled drum stage, an overhead hanging mic system to cut back on clutter, an integrated PA for practice and a customizable LED lighting system.</p>
-              </div>
-            </div>
-            <div class="np-room">
-              <div class="np-slide" data-full="0">
-                <img src="./assets/img/A7S00312.jpg" alt="Live Room B / Iso Booth">
-                <img src="./assets/img/A7S00316.jpg" alt="Iso Booth exterior">
-                <img src="./assets/img/A7S00331.jpg" alt="Iso Booth detail">
-                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
-              </div>
-              <div class="np-box">
-                <h3>Live Room B/Iso Booth<span class="np-c">:</span></h3>
-                <p>A live room built for one. Perfect for the vocalist who wants to perform live alongside her band.</p>
-              </div>
-            </div>
-            <div class="np-box np-features">
-              <h3>Also Featuring<span class="np-c">:</span></h3>
-              <p><b>Amp Closet</b> An acoustically dead and isolated space for amps of any size. Feed up to two amps with two separate signals from any source in any other room. Or for more ambiance, open the door and experiment with distance miking. Hear your amp like never before.</p>
-              <p><b>Kitchen/Lounge</b> When you want to unwind. Let the tri sectional couch and Keurig melt your worries. Olivia&rsquo;s favorite room.</p>
-              <p><b>Outdoor deck</b> Take a deep breath, unwind and let the trees work their magic.</p>
-              <p class="np-parking">Parking for 3 cars</p>
-            </div>
-          </div>
-          <script>
-          (function(){
-            if (window.__npStudioV2) return; window.__npStudioV2 = 1;
-            var slides = document.querySelectorAll('.np-studio-v2 .np-slide');
-            slides.forEach(function(sl){
-              var imgs = sl.querySelectorAll('img');
-              var dots = sl.querySelectorAll('.np-dots span');
-              var i = 0;
-              setInterval(function(){
-                imgs[i].classList.remove('np-on'); dots[i].classList.remove('np-on');
-                i = (i + 1) % imgs.length;
-                imgs[i].classList.add('np-on'); dots[i].classList.add('np-on');
-              }, 4000);
-            });
-            var ov = null, im = null, list = [], idx = 0;
-            function close(){ if (ov) ov.style.display = 'none'; }
-            function open(items, i){
-              list = items; idx = i;
-              if (!ov){
-                ov = document.createElement('div'); ov.className = 'np-lightbox';
-                im = document.createElement('img'); ov.appendChild(im); document.body.appendChild(ov);
-                ov.addEventListener('click', function(e){ if (!im.contains(e.target)) close(); });
-                document.addEventListener('keydown', function(e){
-                  if (!ov || ov.style.display !== 'flex' || !list.length) return;
-                  if (e.key === 'Escape') close();
-                  else if (e.key === 'ArrowRight'){ idx = (idx + 1) % list.length; im.src = list[idx]; }
-                  else if (e.key === 'ArrowLeft'){ idx = (idx - 1 + list.length) % list.length; im.src = list[idx]; }
-                });
-              }
-              im.src = list[idx]; ov.style.display = 'flex';
-            }
-            document.querySelectorAll('.np-studio-v2 .np-slide').forEach(function(sl){
-              var items = [].slice.call(sl.querySelectorAll('img')).map(function(x){ return x.src; });
-              sl.addEventListener('click', function(e){
-                var img = e.target.closest('img'); if (!img) return;
-                open(items, Math.max(0, [].indexOf.call(sl.querySelectorAll('img'), img)));
-              });
-            });
-          })();
-          </script>
-          </section>
-          """
-          for path in sorted(glob.glob('*.html')):
-              s = open(path, encoding='utf-8').read()
-              if 'np-studio-v2' in s:
-                  print('already rebuilt', path)
-                  continue
-              i = s.find('id="studio"')
-              if i == -1:
-                  continue
-              start = s.rfind('<section', 0, i)
-              end = s.find('</section>', i) + len('</section>')
-              sec_before = len(re.findall(r'<section\b', s))
-              close_before = len(re.findall(r'</section>', s))
-              ns = s[:start] + NEW + s[end:]
-              assert ns.count('id="studio"') == 1, path
-              assert len(re.findall(r'<section\b', ns)) == sec_before, path
-              assert len(re.findall(r'</section>', ns)) == close_before, path
-              assert 'Bathroom' not in ns, path
-              assert ns.count('<img') == len(re.findall(r'<img\b[^>]*>', ns)), 'unclosed img in ' + path
-              open(path, 'w', encoding='utf-8').write(ns)
-              print('rebuilt studio section in', path)
 
-          EOF
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.html
-          git diff --cached --quiet || git commit -m "Studio section redesign: boxed text, full-width room slideshows"
+      - name: Apply hero fix (idempotent)
+        run: |
+          python3 - <<'PYEOF'
+          import re, sys
+
+          CSS = """<style id="np-hero-v2-style">
+          /* np-hero-v2: capped hero + headline + CTA */
+          #new-page{position:relative !important;height:85vh !important;max-height:85vh !important;overflow:hidden !important}
+          #new-page .Index-page-content{display:none !important}
+          #new-page figure.Index-page-image{height:100% !important;max-height:100% !important}
+          #new-page figure.Index-page-image img{width:100%;height:100%;object-fit:cover}
+          .np-hero-v2{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none;padding:0 20px}
+          .np-hero-v2::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,40,.30), rgba(6,20,40,.55));z-index:-1}
+          #new-page .np-hero-head{margin:0;color:#fff;font-weight:400;font-size:clamp(34px,6vw,64px);letter-spacing:.3em;text-transform:uppercase;line-height:1.7;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+          #new-page .np-buzz{position:relative;display:inline-block;color:#f8821b}
+          #new-page .np-buzz .np-ba{position:relative;filter:url(#npFuzzA);text-shadow:0 0 18px rgba(248,130,27,.5);animation:npBuzzA .36s steps(1,end) infinite}
+          #new-page .np-buzz .np-bb{position:absolute;left:0;top:0;width:100%;filter:url(#npFuzzB);opacity:0;text-shadow:0 0 18px rgba(248,130,27,.5);animation:npBuzzB .36s steps(1,end) infinite}
+          @keyframes npBuzzA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+          @keyframes npBuzzB{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+          #new-page .np-hero-cta{pointer-events:auto;background:#f8821b;color:#fff;font-family:inherit;font-size:15px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;font-weight:600;padding:15px 30px;border-radius:8px;box-shadow:0 8px 26px rgba(248,130,27,.4)}
+          #new-page .np-hero-cta:hover{background:#ff9440}
+          #new-page .np-hero-chev{color:#ffc414;font-size:22px;letter-spacing:.4em;position:absolute;bottom:14px;left:0;right:0;text-align:center}
+          @media (max-width:768px){
+            #new-page{height:70vh !important;max-height:70vh !important}
+            #new-page .np-hero-head{font-size:26px}
+            #new-page .np-hero-cta{padding:13px 24px;font-size:13px}
+          }
+          @media (prefers-reduced-motion: reduce){
+            #new-page .np-buzz .np-ba{animation:none}
+            #new-page .np-buzz .np-bb{display:none}
+          }
+          </style>"""
+
+          SVG = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <filter id="npFuzzA" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.090 0.70" numOctaves="3" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="21" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="0.35"/>
+          </filter>
+          <filter id="npFuzzB" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.086 0.68" numOctaves="3" seed="23" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="0.35"/>
+          </filter>
+          </svg>"""
+
+          OVERLAY = """<div class="np-hero-v2" id="np-hero-v2">
+          __SVG__
+          <h1 class="np-hero-head">Let&rsquo;s Make<br>Some <span class="np-buzz"><span class="np-ba">Noise</span><span class="np-bb" aria-hidden="true">Noise</span></span></h1>
+          <a class="np-hero-cta" href="#contact-1">Reach Out</a>
+          <div class="np-hero-chev">&darr;</div>
+          </div>""".replace("__SVG__", SVG)
+
+          def tag_counts(s):
+              out = {}
+              for t in ["section","figure","div","h1","a ","svg","style","span","img"]:
+                  out[t] = len(re.findall(r"<" + t.rstrip() + r"[\s>]", s))
+              return out
+
+          def apply(path):
+              s = open(path, encoding="utf-8").read()
+              if "np-hero-v2" in s:
+                  print("SKIP %s: np-hero-v2 already present" % path)
+                  return
+              before = tag_counts(s)
+              orig = s
+
+              # 1) inject CSS before </head>
+              assert s.count("</head>") == 1, "unexpected </head> count"
+              s = s.replace("</head>", CSS + "\n</head>", 1)
+
+              # 2) insert overlay before hero section's closing </section>
+              m = re.search(r'<section[^>]* id="new-page"', s)
+              assert m, "hero section not found"
+              close = s.index("</section>", m.end())
+              s = s[:close] + OVERLAY + "\n" + s[close:]
+
+              # sanity: tag-set diff must be exactly the injected tags
+              after = tag_counts(s)
+              expect = {"style": 1, "div": 2, "h1": 1, "a ": 1, "svg": 1, "span": 3}
+              for t, n in expect.items():
+                  if after[t] - before[t] != n:
+                      print("FAIL %s: <%s> count changed by %d, expected %d" % (path, t.strip(), after[t]-before[t], n))
+                      sys.exit(1)
+              for t in ["section", "figure", "img"]:
+                  if after[t] != before[t]:
+                      print("FAIL %s: <%s> count changed" % (path, t))
+                      sys.exit(1)
+              if s.count("</head>") != 1 or s.count("</section>") != orig.count("</section>"):
+                  print("FAIL %s: structural count mismatch" % path)
+                  sys.exit(1)
+
+              open(path, "w", encoding="utf-8").write(s)
+              print("OK %s: hero capped 85vh (70vh mobile), headline + buzz + CTA injected" % path)
+
+          apply("index.html")
+          apply("new-index.html")
+
+          PYEOF
+          git config user.name "littlebird-bot"
+          git config user.email "littlebird@users.noreply.github.com"
+          git add index.html new-index.html
+          git diff --cached --quiet && echo "Nothing to commit" || git commit -m "Hero fix: capped hero, buzz headline, Reach Out CTA"
           git push
