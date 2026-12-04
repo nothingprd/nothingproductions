@@ -1,0 +1,77 @@
+name: "Nav fix v14 - same-page nav, sync About Livi block"
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav-fix-v14:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply nav fix v14 (idempotent)
+        run: |
+          python3 - <<'PYEOF'
+          import io
+          import re
+          from collections import Counter
+
+          def about_span(s):
+              m = re.search(r'<section[^>]*id="about"[^>]*>', s)
+              assert m, 'about section not found'
+              depth = 0
+              for tok in re.finditer(r'<section\b|</section>', s[m.start():]):
+                  if tok.group(0) == '</section>':
+                      depth -= 1
+                      if depth == 0:
+                          return m.start(), m.start() + tok.end()
+                  else:
+                      depth += 1
+              raise AssertionError('unbalanced about section')
+
+          def fix(fname, about_from_index):
+              with io.open(fname, encoding='utf-8') as f:
+                  s = f.read()
+              orig = s
+              n_nav = s.count('href="new-index.html#')
+              about_synced = True
+              if about_from_index is not None:
+                  bn, bj = about_span(s)
+                  about_synced = (s[bn:bj] == about_from_index)
+                  if not about_synced:
+                      s = s[:bn] + about_from_index + s[bj:]
+                      print(fname + ': about section replaced (%d -> %d chars)' % (bj - bn, len(about_from_index)))
+              if n_nav == 0 and about_synced:
+                  print(fname + ': SKIP (nav already same-page, about already synced)')
+                  return
+              if n_nav:
+                  s = s.replace('href="new-index.html#', 'href="#')
+                  print(fname + ': nav links made same-page: %d' % n_nav)
+              for probe in ['id="about"', 'Prince Herc', 'Loryn Taggart', 'Loud Like Livi']:
+                  assert probe in s, (fname, probe)
+              assert 'href="new-index.html#' not in s, fname + ': stale nav href remains'
+              with io.open(fname, 'w', encoding='utf-8') as f:
+                  f.write(s)
+
+          with io.open('index.html', encoding='utf-8') as f:
+              si = f.read()
+          ai, aj = about_span(si)
+          about_html = si[ai:aj]
+          assert 'Loud Like Livi' in about_html and 'Prince Herc' in about_html
+
+          fix('index.html', None)
+          fix('new-index.html', about_html)
+
+          s2 = io.open('new-index.html', encoding='utf-8').read()
+          b2n, b2j = about_span(s2)
+          assert s2[b2n:b2j] == about_html, 'about sync failed'
+          print('about sections identical: True')
+
+          PYEOF
+          git config user.name "littlebird-bot"
+          git config user.email "littlebird@users.noreply.github.com"
+          git add index.html new-index.html
+          git diff --cached --quiet && echo "Nothing to commit" || git commit -m "Nav fix v14: same-page nav anchors, sync About (Livi block) into new-index"
+          git push
