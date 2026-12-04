@@ -1,0 +1,53 @@
+name: Remove duplicate Loud Like Livi section
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the legacy duplicate only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYLIVI'
+          from pathlib import Path
+          import re
+
+          p = Path('new-index.html')
+          s = p.read_bytes().decode('utf-8')
+          sections = re.compile(r'<section\b[^<>]*\bid="livi"[^<>]*>')
+          legacy = re.compile(r'<section class="Index-page" data-collection-id="livi-section" id="livi">(?:(?!</?section\b).)*</section>', re.S)
+          home = Path('index.html').read_bytes().decode('utf-8')
+          if len(sections.findall(home)) != 1:
+              raise SystemExit('Main homepage changed; review before applying.')
+          matches = list(legacy.finditer(s))
+          if len(matches) == 1 and len(sections.findall(s)) == 2:
+              m = matches[0]
+              removed = m.group()
+              if removed.count('<iframe') != 3:
+                  raise SystemExit('Legacy block changed; review before applying.')
+              updated = s[:m.start()] + s[m.end():]
+          elif not matches and len(sections.findall(s)) == 1:
+              updated = s
+          else:
+              raise SystemExit('Unexpected Loud Like Livi markup; no files changed.')
+          kept = sections.findall(updated)
+          if len(kept) != 1 or kept != sections.findall(home):
+              raise SystemExit('Could not verify the retained section; no files changed.')
+          if updated != s:
+              p.write_bytes(updated.encode('utf-8'))
+          PYLIVI
+          git diff --check
+          git add -- new-index.html
+          if git diff --cached --quiet; then
+            echo 'Nothing to commit'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Remove legacy duplicate Loud Like Livi section'
+          git push origin HEAD:refs/heads/main
