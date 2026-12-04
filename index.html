@@ -112,15 +112,15 @@ document.addEventListener('keydown', function(e){
     background-position: center center !important;
   }
 }
-</style><style>.np-contact-block{white-space:normal}.np-contact-block form{margin-top:8px}.sqs-html-content p:not(:empty){line-height:1.6}</style><style>#gallery-1 .image-slide-anchor{position:relative;overflow:hidden}#gallery-1 .thumb-image{opacity:1 !important;position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}</style>  <style id="np-hero-v9-style">
-/* np-hero-v9: same as v8 but CTA bottom-anchored 13% so it can never drift */
+</style><style>.np-contact-block{white-space:normal}.np-contact-block form{margin-top:8px}.sqs-html-content p:not(:empty){line-height:1.6}</style><style>#gallery-1 .image-slide-anchor{position:relative;overflow:hidden}#gallery-1 .thumb-image{opacity:1 !important;position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}</style>  <style id="np-hero-v13-style">
+/* np-hero-v13: same as v8 but CTA bottom-anchored 13% so it can never drift */
 .Header-tagline{display:none !important}
 #new-page{position:relative !important;height:calc(100vh - 240px) !important;max-height:calc(100vh - 240px) !important;overflow:hidden !important}
 #new-page .Index-page-content{display:none !important}
 #new-page figure.Index-page-image{height:100% !important;max-height:100% !important}
 #new-page figure.Index-page-image img{width:100%;height:100%;object-fit:cover}
-.np-hero-v9{position:absolute;inset:0;z-index:5;pointer-events:none;padding:0 20px}
-.np-hero-v9::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(19,22,27,.30),rgba(19,22,27,.62));z-index:-1}
+.np-hero-v13{position:absolute;inset:0;z-index:5;pointer-events:none;padding:0 20px}
+.np-hero-v13::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(19,22,27,.30),rgba(19,22,27,.62));z-index:-1}
 .np-hero-in{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
 #new-page .np-hero-head{margin:0;color:#fff;font-family:"futura-pt","Futura","Century Gothic",sans-serif;font-weight:700;font-size:clamp(34px,3.35vw,50px);letter-spacing:.7em;padding-left:.7em;text-transform:uppercase;line-height:1.55;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.45);white-space:nowrap}
 #new-page .np-hero-head .row{display:inline}
@@ -135,7 +135,7 @@ document.addEventListener('keydown', function(e){
   #new-page{height:61.8vh !important;max-height:61.8vh !important}
   #new-page .np-hero-head{font-size:min(7.4vw,28px);letter-spacing:.5em;padding-left:.5em;line-height:1.7}
   #new-page .np-hero-head .row{display:block}
-  #new-page .np-hero-cta{font-size:16px;letter-spacing:.22em;padding:20px 44px;top:69%}
+  #new-page .np-hero-cta{font-size:14px;letter-spacing:.2em;padding:16px 30px;top:75%;bottom:auto}
   #new-page .np-buzz .np-ba{filter:url(#npFuzzAm)}
   #new-page .np-buzz .np-bb{filter:url(#npFuzzBm)}
 }
@@ -314,7 +314,7 @@ document.addEventListener('keydown', function(e){
 <figure class="Index-page-image" data-parallax-image-wrapper="">
 <img alt="IMG_0375.jpg" data-image="./assets/img/IMG_0375.jpg" data-image-dimensions="2500x1667" data-image-focal-point="0.5,0.55" data-load="false" data-src="./assets/img/IMG_0375.jpg"/>
 </figure>
-<div class="np-hero-v9" id="np-hero-v9">
+<div class="np-hero-v13" id="np-hero-v13">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="npFuzzA" x="-20%" y="-40%" width="140%" height="180%">
 <feTurbulence type="fractalNoise" baseFrequency="0.090 0.70" numOctaves="3" seed="3" result="n"/>
@@ -328,12 +328,12 @@ document.addEventListener('keydown', function(e){
 </filter>
 <filter id="npFuzzAm" x="-20%" y="-40%" width="140%" height="180%">
 <feTurbulence type="fractalNoise" baseFrequency="0.090 0.70" numOctaves="3" seed="3" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
 <feGaussianBlur stdDeviation="0.25"/>
 </filter>
 <filter id="npFuzzBm" x="-20%" y="-40%" width="140%" height="180%">
 <feTurbulence type="fractalNoise" baseFrequency="0.086 0.68" numOctaves="3" seed="23" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
 <feGaussianBlur stdDeviation="0.25"/>
 </filter>
 </svg>
