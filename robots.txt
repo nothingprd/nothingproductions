@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.nothingproductions.xyz/sitemap.xml
+Sitemap: https://nothingproductions.xyz/sitemap.xml
