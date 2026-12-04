@@ -1,4 +1,4 @@
-name: Hero fix - capped hero, buzz headline, Reach Out CTA
+name: Hero fix v3 - single white headline, Contact CTA, mobile overflow fix
 on:
   workflow_dispatch:
 
@@ -6,45 +6,47 @@ permissions:
   contents: write
 
 jobs:
-  hero-fix:
+  hero-fix-v3:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Apply hero fix (idempotent)
+      - name: Apply hero v3 (idempotent)
         run: |
           python3 - <<'PYEOF'
-          import re, sys
+          import io, re, sys
 
-          CSS = """<style id="np-hero-v2-style">
-          /* np-hero-v2: capped hero + headline + CTA */
+          STYLE = '''  <style id="np-hero-v3-style">
+          /* np-hero-v3: one headline (tagline hidden), white + fuzzy orange NOISE, bigger Contact CTA */
+          .Header-tagline{display:none !important}
           #new-page{position:relative !important;height:85vh !important;max-height:85vh !important;overflow:hidden !important}
           #new-page .Index-page-content{display:none !important}
           #new-page figure.Index-page-image{height:100% !important;max-height:100% !important}
           #new-page figure.Index-page-image img{width:100%;height:100%;object-fit:cover}
-          .np-hero-v2{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none;padding:0 20px}
-          .np-hero-v2::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,40,.30), rgba(6,20,40,.55));z-index:-1}
-          #new-page .np-hero-head{margin:0;color:#fff;font-weight:400;font-size:clamp(34px,6vw,64px);letter-spacing:.3em;text-transform:uppercase;line-height:1.7;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+          .np-hero-v3{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;pointer-events:none;padding:0 20px}
+          .np-hero-v3::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,40,.30), rgba(6,20,40,.55));z-index:-1}
+          #new-page .np-hero-head{margin:0;color:#fff;font-family:"futura-pt","Futura","Century Gothic",sans-serif;font-weight:700;font-size:clamp(22px,3vw,38px);letter-spacing:.85em;padding-left:.85em;text-transform:uppercase;line-height:1.9;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35);white-space:nowrap}
           #new-page .np-buzz{position:relative;display:inline-block;color:#f8821b}
           #new-page .np-buzz .np-ba{position:relative;filter:url(#npFuzzA);text-shadow:0 0 18px rgba(248,130,27,.5);animation:npBuzzA .36s steps(1,end) infinite}
           #new-page .np-buzz .np-bb{position:absolute;left:0;top:0;width:100%;filter:url(#npFuzzB);opacity:0;text-shadow:0 0 18px rgba(248,130,27,.5);animation:npBuzzB .36s steps(1,end) infinite}
           @keyframes npBuzzA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
           @keyframes npBuzzB{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
-          #new-page .np-hero-cta{pointer-events:auto;background:#f8821b;color:#fff;font-family:inherit;font-size:15px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;font-weight:600;padding:15px 30px;border-radius:8px;box-shadow:0 8px 26px rgba(248,130,27,.4)}
+          #new-page .np-hero-cta{pointer-events:auto;background:#f8821b;color:#fff;font-family:"futura-pt","Futura","Century Gothic",sans-serif;font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:700;padding:20px 44px;border-radius:8px;box-shadow:0 8px 26px rgba(248,130,27,.4)}
           #new-page .np-hero-cta:hover{background:#ff9440}
-          #new-page .np-hero-chev{color:#ffc414;font-size:22px;letter-spacing:.4em;position:absolute;bottom:14px;left:0;right:0;text-align:center}
           @media (max-width:768px){
             #new-page{height:70vh !important;max-height:70vh !important}
-            #new-page .np-hero-head{font-size:26px}
-            #new-page .np-hero-cta{padding:13px 24px;font-size:13px}
+            #new-page .np-hero-head{font-size:13px;letter-spacing:.5em;padding-left:.5em;line-height:1.8;white-space:normal}
+            #new-page .np-hero-cta{padding:15px 32px;font-size:15px}
           }
           @media (prefers-reduced-motion: reduce){
             #new-page .np-buzz .np-ba{animation:none}
             #new-page .np-buzz .np-bb{display:none}
           }
-          </style>"""
+            </style>
+          '''
 
-          SVG = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          OVERLAY = '''<div class="np-hero-v3" id="np-hero-v3">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
           <filter id="npFuzzA" x="-20%" y="-40%" width="140%" height="180%">
           <feTurbulence type="fractalNoise" baseFrequency="0.090 0.70" numOctaves="3" seed="3" result="n"/>
           <feDisplacementMap in="SourceGraphic" in2="n" scale="21" xChannelSelector="R" yChannelSelector="G"/>
@@ -55,63 +57,66 @@ jobs:
           <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
           <feGaussianBlur stdDeviation="0.35"/>
           </filter>
-          </svg>"""
+          </svg>
+          <h1 class="np-hero-head">Let&rsquo;s Make Some <span class="np-buzz"><span class="np-ba">Noise</span><span class="np-bb" aria-hidden="true">Noise</span></span></h1>
+          <a class="np-hero-cta" href="#contact-1">Contact</a>
+          </div>
+          '''
 
-          OVERLAY = """<div class="np-hero-v2" id="np-hero-v2">
-          __SVG__
-          <h1 class="np-hero-head">Let&rsquo;s Make<br>Some <span class="np-buzz"><span class="np-ba">Noise</span><span class="np-bb" aria-hidden="true">Noise</span></span></h1>
-          <a class="np-hero-cta" href="#contact-1">Reach Out</a>
-          <div class="np-hero-chev">&darr;</div>
-          </div>""".replace("__SVG__", SVG)
+          def transform(text, name):
+              if 'np-hero-v3' in text:
+                  print(name + ': SKIP (np-hero-v3 already present)')
+                  return text
+              orig = text
+              # 1) remove old v2 style block
+              text, n1 = re.subn(r'[ \t]*<style id="np-hero-v2-style">.*?</style>\n?', '', text, flags=re.S)
+              assert n1 == 1, (name, 'v2 style blocks removed: %d' % n1)
+              # 2) replace old v2 overlay (anchored at its section close)
+              pat = re.compile(r'<div class="np-hero-v2" id="np-hero-v2">.*?</div>([ \t]*\n?)</section>', re.S)
+              m = pat.search(text)
+              assert m, name + ': v2 overlay not found'
+              text = text[:m.start()] + OVERLAY.rstrip('\n') + m.group(1) + '</section>' + text[m.end():]
+              # 3) inject v3 style before </head>
+              i = text.index('</head>')
+              text = text[:i] + STYLE + text[i:]
+              # 4) verification: full tag-set diff against pre-edit (sign-aware, self-closing excluded)
+              def tags(s):
+                  out = []
+                  for m in re.finditer(r'<(/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s[^<>]*?)?)(/?)>', s):
+                      if m.group(4) == '/':
+                          continue
+                      out.append(('/' if m.group(1) else '') + m.group(2))
+                  return out
+              from collections import Counter
+              before, after = Counter(tags(orig)), Counter(tags(text))
+              removed = before - after
+              added = after - before
+              assert removed == Counter({'br': 1, 'div': 1, '/div': 1}), (name, 'unexpected removals', removed)
+              assert added == Counter(), (name, 'unexpected additions', added)
+              # probes
+              for probe in ['np-hero-v3-style', 'id="np-hero-v3"', '>Contact</a>', 'npFuzzA', 'npFuzzB']:
+                  assert probe in text, (name, probe)
+              for gone in ['np-hero-v2', 'np-hero-chev', '>Reach Out<', 'npFuzzA' if False else 'XXNONE']:
+                  pass
+              assert 'np-hero-v2' not in text, name + ': v2 remnants'
+              assert 'np-hero-chev' not in text, name + ': chevron remnants'
+              assert '>Reach Out<' not in text, name + ': old CTA text'
+              assert text.count('id="npFuzzA"') == 1 and text.count('id="npFuzzB"') == 1, name + ': filter count'
+              assert text.count('np-hero-v3-style') == 1, name + ': style count'
+              print(name + ': OK (style+overlay replaced, tag diff = +h1-block/cta/svg, -chev-div/-v2-tags)')
+              return text
 
-          def tag_counts(s):
-              out = {}
-              for t in ["section","figure","div","h1","a ","svg","style","span","img"]:
-                  out[t] = len(re.findall(r"<" + t.rstrip() + r"[\s>]", s))
-              return out
-
-          def apply(path):
-              s = open(path, encoding="utf-8").read()
-              if "np-hero-v2" in s:
-                  print("SKIP %s: np-hero-v2 already present" % path)
-                  return
-              before = tag_counts(s)
-              orig = s
-
-              # 1) inject CSS before </head>
-              assert s.count("</head>") == 1, "unexpected </head> count"
-              s = s.replace("</head>", CSS + "\n</head>", 1)
-
-              # 2) insert overlay before hero section's closing </section>
-              m = re.search(r'<section[^>]* id="new-page"', s)
-              assert m, "hero section not found"
-              close = s.index("</section>", m.end())
-              s = s[:close] + OVERLAY + "\n" + s[close:]
-
-              # sanity: tag-set diff must be exactly the injected tags
-              after = tag_counts(s)
-              expect = {"style": 1, "div": 2, "h1": 1, "a ": 1, "svg": 1, "span": 3}
-              for t, n in expect.items():
-                  if after[t] - before[t] != n:
-                      print("FAIL %s: <%s> count changed by %d, expected %d" % (path, t.strip(), after[t]-before[t], n))
-                      sys.exit(1)
-              for t in ["section", "figure", "img"]:
-                  if after[t] != before[t]:
-                      print("FAIL %s: <%s> count changed" % (path, t))
-                      sys.exit(1)
-              if s.count("</head>") != 1 or s.count("</section>") != orig.count("</section>"):
-                  print("FAIL %s: structural count mismatch" % path)
-                  sys.exit(1)
-
-              open(path, "w", encoding="utf-8").write(s)
-              print("OK %s: hero capped 85vh (70vh mobile), headline + buzz + CTA injected" % path)
-
-          apply("index.html")
-          apply("new-index.html")
+          for fname in ['index.html', 'new-index.html']:
+              with io.open(fname, encoding='utf-8') as f:
+                  s = f.read()
+              s2 = transform(s, fname)
+              if s2 != s:
+                  with io.open(fname, 'w', encoding='utf-8') as f:
+                      f.write(s2)
 
           PYEOF
           git config user.name "littlebird-bot"
           git config user.email "littlebird@users.noreply.github.com"
           git add index.html new-index.html
-          git diff --cached --quiet && echo "Nothing to commit" || git commit -m "Hero fix: capped hero, buzz headline, Reach Out CTA"
+          git diff --cached --quiet && echo "Nothing to commit" || git commit -m "Hero v3: one headline (tagline hidden), white Kubrick type + fuzzy orange Noise, bigger Contact CTA, arrow removed, mobile overflow fixed"
           git push
