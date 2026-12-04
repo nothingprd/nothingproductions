@@ -591,124 +591,140 @@ document.addEventListener('keydown', function(e){
 <img alt="A7S00279.jpg" data-image="./assets/img/A7S00279.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.51,0.35" data-load="false" data-src="./assets/img/A7S00279.jpg"/>
 </figure>
 </section>
-<section class="Index-page Index-page--has-image" data-collection-id="5bd8cfc66d2a736be0533eb6" data-edit-main-image="Background" data-parallax-id="5bd8cfc66d2a736be0533eb6" data-parallax-original-element="" id="studio">
-<div class="Index-page-content sqs-alternate-block-style-container">
-<div class="sqs-layout sqs-grid-12 columns-12" data-type="page" data-updated-on="1698182031239" id="page-5bd8cfc66d2a736be0533eb6"><div class="row sqs-row"><div class="col sqs-col-1 span-1"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-spacer spacer-block sized vsize-1" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.spacer/40c9657b-bc39-4da9-859b-00b79a7aae50_1403/website.components.spacer.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.spacer/40c9657b-bc39-4da9-859b-00b79a7aae50_1403/website.components.spacer.visitor.js"]' data-block-type="1337" data-definition-name="website.components.spacer" data-website-component-id="a34292f75f9fe9fddedc" id="block-a34292f75f9fe9fddedc"><div class="sqs-block-content"> </div></div></div><div class="col sqs-col-10 span-10"><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-border-radii='{"topLeft":{"unit":"px","value":0.0},"topRight":{"unit":"px","value":0.0},"bottomLeft":{"unit":"px","value":0.0},"bottomRight":{"unit":"px","value":0.0}}' data-sqsp-block="text" id="block-d400a16be010d5c95857"><div class="sqs-block-content">
-<div class="sqs-html-content" data-sqsp-text-block-content="">
-<p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h1 style="text-align:center;white-space:pre-wrap;">Studio </h1><h2 style="text-align:center;white-space:pre-wrap;">Designed in conjunction with Lou Clark of Sonic Space and Rob Pemberton of Audire Designs, we built a space that feels like a creative destination.  </h2><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h2 style="white-space:pre-wrap;">Great acoustics, deep flexibility and a laid back vibe - Nothing Productions is all about getting great work done in a comfortable and creative environment.</h2><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p>
-</div>
-</div></div><div class="sqs-block website-component-block sqs-block-website-component sqs-block-horizontalrule horizontalrule-block" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.visitor.js"]' data-block-type="1337" data-definition-name="website.components.horizontalrule" data-sqsp-block="line" data-website-component-id="5e06b7c326122c41a57d" id="block-5e06b7c326122c41a57d"><div class="sqs-block-content">
-<div>
-<hr/>
-<style class="transform-overrides-vars">
+<section class="Index-page Index-page--has-image np-studio-v2" id="studio">
+<style>
+.np-studio-v2{
+  position:relative;
+  padding:90px 24px 110px;
+  font-family:"futura-pt","Futura","Century Gothic",sans-serif;
+  color:#fff;
+  background:
+    linear-gradient(rgba(6,20,40,.45), rgba(6,20,40,.55)),
+    url("./assets/img/A7S00186.jpg") center / cover no-repeat fixed;
+}
+.np-studio-v2 .np-wrap{max-width:760px;margin:0 auto}
+.np-studio-v2 .np-kicker{text-align:center;font-size:13px;letter-spacing:.42em;color:#ffc414;text-transform:uppercase;margin-bottom:14px}
+.np-studio-v2 h2.np-title{text-align:center;font-size:clamp(34px,5vw,44px);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.np-studio-v2 .np-rule{width:64px;height:3px;background:#f8821b;margin:0 auto 44px;border:none;border-radius:2px}
+.np-studio-v2 .np-box{background:rgba(6,25,55,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:30px 36px;margin:0 auto 26px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.np-studio-v2 .np-box p{font-size:19px;line-height:1.6;text-align:left;font-weight:400;margin:0}
+.np-studio-v2 .np-intro p + p{margin-top:14px}
+.np-studio-v2 .np-room{margin-bottom:44px}
+.np-studio-v2 .np-slide{position:relative;width:100%;height:440px;border-radius:12px;overflow:hidden;margin:0 auto 26px;box-shadow:0 12px 40px rgba(0,0,0,.45);cursor:zoom-in}
+.np-studio-v2 .np-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.np-studio-v2 .np-slide img.np-on{opacity:1}
+.np-studio-v2 .np-dots{position:absolute;right:18px;bottom:16px;display:flex;gap:8px;z-index:2}
+.np-studio-v2 .np-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+.np-studio-v2 .np-dots span.np-on{background:#fff}
+.np-studio-v2 .np-box h3{color:#f8821b;font-size:27px;font-weight:500;letter-spacing:.02em;margin:0 0 14px}
+.np-studio-v2 .np-box h3 .np-c{color:#ffc414}
+.np-studio-v2 .np-features p{margin-bottom:18px}
+.np-studio-v2 .np-features p:last-child{margin-bottom:0}
+.np-studio-v2 .np-features b{color:#fff;font-weight:600}
+.np-studio-v2 .np-features b::after{content:":";color:#ffc414}
+.np-studio-v2 .np-features .np-parking{font-weight:600;letter-spacing:.02em}
+.np-lightbox{position:fixed;inset:0;background:rgba(10,10,10,.93);z-index:2147483000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.np-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain}
+@media (max-width:640px){
+  .np-studio-v2{padding:64px 14px 80px}
+  .np-studio-v2 .np-box{padding:24px 22px}
+  .np-studio-v2 .np-slide{height:260px}
+}
 </style>
+<div class="np-wrap">
+  <p class="np-kicker">The Space</p>
+  <h2 class="np-title">Studio</h2>
+  <hr class="np-rule">
+  <div class="np-box np-intro">
+    <p>Designed in conjunction with Lou Clark of Sonic Space and Rob Pemberton of Audire Designs, we built a space that feels like a creative destination.</p>
+    <p>Great acoustics, deep flexibility and a laid back vibe - Nothing Productions is all about getting great work done in a comfortable and creative environment.</p>
+  </div>
+  <div class="np-room">
+    <div class="np-slide" data-full="0">
+      <img src="./assets/img/A7S00268.jpg" alt="Control Room">
+      <img src="./assets/img/A7S00271.jpg" alt="Control Room detail">
+      <img src="./assets/img/A7S00272.jpg" alt="Control Room outboard gear">
+      <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+    </div>
+    <div class="np-box">
+      <h3>Control Room<span class="np-c">:</span></h3>
+      <p>The heart of the studio. Featuring a 24 channel Speck Lilo board, flexible outboard gear collection including an integrated guitar pedal mixing system, a patch bay that allows for incredible signal routing flexibility and innovative monitoring system from Genelec. Designed for workflow and total creative confidence.</p>
+    </div>
+  </div>
+  <div class="np-room">
+    <div class="np-slide" data-full="0">
+      <img src="./assets/img/A7S00324.jpg" alt="Live Room A">
+      <img src="./assets/img/A7S00329.jpg" alt="Live Room A tracking">
+      <img src="./assets/img/IMG_0416.jpg" alt="Live Room A lights">
+      <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+    </div>
+    <div class="np-box">
+      <h3>Live Room A<span class="np-c">:</span></h3>
+      <p>A comfortable space for up to 4 people with gear. Acoustics that can change from dead to live, a decoupled drum stage, an overhead hanging mic system to cut back on clutter, an integrated PA for practice and a customizable LED lighting system.</p>
+    </div>
+  </div>
+  <div class="np-room">
+    <div class="np-slide" data-full="0">
+      <img src="./assets/img/A7S00312.jpg" alt="Live Room B / Iso Booth">
+      <img src="./assets/img/A7S00316.jpg" alt="Iso Booth exterior">
+      <img src="./assets/img/A7S00331.jpg" alt="Iso Booth detail">
+      <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+    </div>
+    <div class="np-box">
+      <h3>Live Room B/Iso Booth<span class="np-c">:</span></h3>
+      <p>A live room built for one. Perfect for the vocalist who wants to perform live alongside her band.</p>
+    </div>
+  </div>
+  <div class="np-box np-features">
+    <h3>Also Featuring<span class="np-c">:</span></h3>
+    <p><b>Amp Closet</b> An acoustically dead and isolated space for amps of any size. Feed up to two amps with two separate signals from any source in any other room. Or for more ambiance, open the door and experiment with distance miking. Hear your amp like never before.</p>
+    <p><b>Kitchen/Lounge</b> When you want to unwind. Let the tri sectional couch and Keurig melt your worries. Olivia&rsquo;s favorite room.</p>
+    <p><b>Outdoor deck</b> Take a deep breath, unwind and let the trees work their magic.</p>
+    <p class="np-parking">Parking for 3 cars</p>
+  </div>
 </div>
-</div></div></div><div class="col sqs-col-1 span-1"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-spacer spacer-block sized vsize-1" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.spacer/40c9657b-bc39-4da9-859b-00b79a7aae50_1403/website.components.spacer.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.spacer/40c9657b-bc39-4da9-859b-00b79a7aae50_1403/website.components.spacer.visitor.js"]' data-block-type="1337" data-definition-name="website.components.spacer" data-website-component-id="12d385e05e9bd6851cb0" id="block-12d385e05e9bd6851cb0"><div class="sqs-block-content"> </div></div></div></div><div class="row sqs-row"><div class="col sqs-col-4 span-4"><div class="sqs-block gallery-block sqs-block-gallery" data-block-json='{"methodOption":"transient","active-alignment":"center","auto-crop":false,"autoplay":false,"blockAnimation":"none","collectionId":"5bd8cfc66d2a736be0533e9e","controls":false,"design":"slideshow","show-meta":false,"show-meta-basic":true,"show-meta-only-title":false,"show-meta-only-description":false,"square-thumbs":true,"thumbnail-strip-height":119,"thumbnail-strip-margin":9,"thumbnails":true,"transientGalleryId":"5bd8cfc66d2a736be0533e9e"}' data-block-type="8" data-sqsp-block="gallery" id="block-6bae407962615c0aa55f"><div class="sqs-block-content">
-<div class="sqs-gallery-container sqs-gallery-block-slideshow sqs-gallery-has-thumbnails sqs-gallery-block-show-meta block-animation-none clear">
-<div class="sqs-gallery">
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00268.jpg" src="./assets/img/A7S00268.jpg"/></noscript><img alt="A7S00268.jpg" class="thumb-image" data-image="./assets/img/A7S00268.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533ea1" data-load="false" data-src="./assets/img/A7S00268.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00271.jpg" src="./assets/img/A7S00271.jpg"/></noscript><img alt="A7S00271.jpg" class="thumb-image" data-image="./assets/img/A7S00271.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533ea3" data-load="false" data-src="./assets/img/A7S00271.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00272.jpg" src="./assets/img/A7S00272.jpg"/></noscript><img alt="A7S00272.jpg" class="thumb-image" data-image="./assets/img/A7S00272.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533e9f" data-load="false" data-src="./assets/img/A7S00272.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-</div>
-</div>
-<div class="sqs-gallery-thumbnails">
-<img alt="Slide 1" aria-label="Slide 1" data-image="./assets/img/A7S00268.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00268.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00268.jpg" srcset="./assets/img/A7S00268.jpg-40ba6b0d.jpg 100w, ./assets/img/A7S00268.jpg-daf1e7ec.jpg 300w, ./assets/img/A7S00268.jpg-09a2151b.jpg 500w, ./assets/img/A7S00268.jpg-05087d3a.jpg 750w, ./assets/img/A7S00268.jpg-4c5a5b60.jpg 1000w, ./assets/img/A7S00268.jpg-59fa7510.jpg 1500w, ./assets/img/A7S00268.jpg-8530a059.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 2" aria-label="Slide 2" data-image="./assets/img/A7S00271.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00271.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00271.jpg" srcset="./assets/img/A7S00271.jpg-b986af7f.jpg 100w, ./assets/img/A7S00271.jpg-a634be9d.jpg 300w, ./assets/img/A7S00271.jpg-9c079bb9.jpg 500w, ./assets/img/A7S00271.jpg-1bed9b62.jpg 750w, ./assets/img/A7S00271.jpg-4e7045a7.jpg 1000w, ./assets/img/A7S00271.jpg-ee6bd654.jpg 1500w, ./assets/img/A7S00271.jpg-b15d3a6d.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 3" aria-label="Slide 3" data-image="./assets/img/A7S00272.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00272.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00272.jpg" srcset="./assets/img/A7S00272.jpg-2b1a210a.jpg 100w, ./assets/img/A7S00272.jpg-8ae909d5.jpg 300w, ./assets/img/A7S00272.jpg-3491cbe1.jpg 500w, ./assets/img/A7S00272.jpg-bb7671c5.jpg 750w, ./assets/img/A7S00272.jpg-be7a66fe.jpg 1000w, ./assets/img/A7S00272.jpg-a8688bb3.jpg 1500w, ./assets/img/A7S00272.jpg-ed2f74cc.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-</div>
-</div></div></div><div class="col sqs-col-8 span-8"><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-border-radii='{"topLeft":{"unit":"px","value":0.0},"topRight":{"unit":"px","value":0.0},"bottomLeft":{"unit":"px","value":0.0},"bottomRight":{"unit":"px","value":0.0}}' data-sqsp-block="text" id="block-a83f1f23e2c31f036d22"><div class="sqs-block-content">
-<div class="sqs-html-content" data-sqsp-text-block-content="">
-<p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h1 style="white-space:pre-wrap;">Control Room: </h1><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 style="white-space:pre-wrap;">The heart of the studio.  Featuring a 24 channel Speck Lilo board, flexible outboard gear collection including an integrated guitar pedal mixing system, a patch bay that allows for allows for incredible signal routing flexibility and innovative monitoring system from Genelec.  Designed for workflow and total creative confidence.    </h2>
-</div>
-</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-horizontalrule horizontalrule-block" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.visitor.js"]' data-block-type="1337" data-definition-name="website.components.horizontalrule" data-sqsp-block="line" data-website-component-id="9f9364b8efb01036ea50" id="block-9f9364b8efb01036ea50"><div class="sqs-block-content">
-<div>
-<hr/>
-<style class="transform-overrides-vars">
-</style>
-</div>
-</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-8 span-8"><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-border-radii='{"topLeft":{"unit":"px","value":0.0},"topRight":{"unit":"px","value":0.0},"bottomLeft":{"unit":"px","value":0.0},"bottomRight":{"unit":"px","value":0.0}}' data-sqsp-block="text" id="block-db4ec632d72472e4f39f"><div class="sqs-block-content">
-<div class="sqs-html-content" data-sqsp-text-block-content="">
-<p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h1 style="text-align:right;white-space:pre-wrap;">Live Room A:  </h1><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 style="text-align:right;white-space:pre-wrap;">A comfortable space for up to 4 people with gear.  Acoustics that can change from dead to live, a decoupled drum stage, an overhead hanging mic system to cut back on clutter, an integrated PA for practice and a customizable LED lighting system.</h2>
-</div>
-</div></div></div><div class="col sqs-col-4 span-4"><div class="sqs-block gallery-block sqs-block-gallery" data-block-json='{"methodOption":"transient","active-alignment":"center","auto-crop":false,"autoplay":false,"blockAnimation":"none","collectionId":"5bd8cfc66d2a736be0533ea6","controls":false,"design":"slideshow","show-meta":false,"show-meta-basic":true,"show-meta-only-title":false,"show-meta-only-description":false,"square-thumbs":true,"thumbnail-strip-height":119,"thumbnail-strip-margin":9,"thumbnails":true,"transientGalleryId":"5bd8cfc66d2a736be0533ea6"}' data-block-type="8" data-sqsp-block="gallery" id="block-cdb394ecd2357e2ed8cf"><div class="sqs-block-content">
-<div class="sqs-gallery-container sqs-gallery-block-slideshow sqs-gallery-has-thumbnails sqs-gallery-block-show-meta block-animation-none clear">
-<div class="sqs-gallery">
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00324.jpg" src="./assets/img/A7S00324.jpg"/></noscript><img alt="A7S00324.jpg" class="thumb-image" data-image="./assets/img/A7S00324.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533ea9" data-load="false" data-src="./assets/img/A7S00324.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00329.jpg" src="./assets/img/A7S00329.jpg"/></noscript><img alt="A7S00329.jpg" class="thumb-image" data-image="./assets/img/A7S00329.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533eab" data-load="false" data-src="./assets/img/A7S00329.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="IMG_0416.jpg" src="./assets/img/IMG_0416.jpg"/></noscript><img alt="IMG_0416.jpg" class="thumb-image" data-image="./assets/img/IMG_0416.jpg" data-image-dimensions="2500x1667" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533ea7" data-load="false" data-src="./assets/img/IMG_0416.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-</div>
-</div>
-<div class="sqs-gallery-thumbnails">
-<img alt="Slide 1" aria-label="Slide 1" data-image="./assets/img/A7S00324.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00324.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00324.jpg" srcset="./assets/img/A7S00324.jpg-a0f1bbf6.jpg 100w, ./assets/img/A7S00324.jpg-ceefab99.jpg 300w, ./assets/img/A7S00324.jpg-e7ccbd70.jpg 500w, ./assets/img/A7S00324.jpg-c6e3cd82.jpg 750w, ./assets/img/A7S00324.jpg-a3d9cb4e.jpg 1000w, ./assets/img/A7S00324.jpg-d7887ef5.jpg 1500w, ./assets/img/A7S00324.jpg-1c05a3cd.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 2" aria-label="Slide 2" data-image="./assets/img/A7S00329.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00329.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00329.jpg" srcset="./assets/img/A7S00329.jpg-8f6e95a6.jpg 100w, ./assets/img/A7S00329.jpg-7eeb646e.jpg 300w, ./assets/img/A7S00329.jpg-0799255a.jpg 500w, ./assets/img/A7S00329.jpg-e4581e69.jpg 750w, ./assets/img/A7S00329.jpg-2e95d74d.jpg 1000w, ./assets/img/A7S00329.jpg-2e7bdaa3.jpg 1500w, ./assets/img/A7S00329.jpg-5e9257af.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 3" aria-label="Slide 3" data-image="./assets/img/IMG_0416.jpg" data-image-dimensions="2500x1667" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/IMG_0416.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/IMG_0416.jpg" srcset="./assets/img/IMG_0416.jpg-8189a294.jpg 100w, ./assets/img/IMG_0416.jpg-aa1ba161.jpg 300w, ./assets/img/IMG_0416.jpg-19e8fbcd.jpg 500w, ./assets/img/IMG_0416.jpg-8f9c5a7a.jpg 750w, ./assets/img/IMG_0416.jpg-bdd7252a.jpg 1000w, ./assets/img/IMG_0416.jpg-50c70161.jpg 1500w, ./assets/img/IMG_0416.jpg-6a0f3fae.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-</div>
-</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-horizontalrule horizontalrule-block" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.visitor.js"]' data-block-type="1337" data-definition-name="website.components.horizontalrule" data-sqsp-block="line" data-website-component-id="910a8ee4d181ee80c9e8" id="block-910a8ee4d181ee80c9e8"><div class="sqs-block-content">
-<div>
-<hr/>
-<style class="transform-overrides-vars">
-</style>
-</div>
-</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-4 span-4"><div class="sqs-block gallery-block sqs-block-gallery" data-block-json='{"methodOption":"transient","active-alignment":"center","auto-crop":false,"autoplay":false,"blockAnimation":"none","collectionId":"5bd8cfc66d2a736be0533eae","controls":false,"design":"slideshow","show-meta":false,"show-meta-basic":true,"show-meta-only-title":false,"show-meta-only-description":false,"square-thumbs":true,"thumbnail-strip-height":119,"thumbnail-strip-margin":9,"thumbnails":true,"transientGalleryId":"5bd8cfc66d2a736be0533eae"}' data-block-type="8" data-sqsp-block="gallery" id="block-6b845a2e2eb00e1931e9"><div class="sqs-block-content">
-<div class="sqs-gallery-container sqs-gallery-block-slideshow sqs-gallery-has-thumbnails sqs-gallery-block-show-meta block-animation-none clear">
-<div class="sqs-gallery">
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00312.jpg" src="./assets/img/A7S00312.jpg"/></noscript><img alt="A7S00312.jpg" class="thumb-image" data-image="./assets/img/A7S00312.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5510204081632653,0.5213068181818182" data-image-id="5bd8cfc66d2a736be0533eb1" data-load="false" data-src="./assets/img/A7S00312.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00316.jpg" src="./assets/img/A7S00316.jpg"/></noscript><img alt="A7S00316.jpg" class="thumb-image" data-image="./assets/img/A7S00316.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533eb3" data-load="false" data-src="./assets/img/A7S00316.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-<div class="slide content-fit" data-click-through-url="" data-type="image">
-<noscript><img alt="A7S00331.jpg" src="./assets/img/A7S00331.jpg"/></noscript><img alt="A7S00331.jpg" class="thumb-image" data-image="./assets/img/A7S00331.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-image-id="5bd8cfc66d2a736be0533eaf" data-load="false" data-src="./assets/img/A7S00331.jpg" data-type="image" elementtiming="system-gallery-block-slideshow"/>
-<div class="color-overlay"></div>
-</div>
-</div>
-</div>
-<div class="sqs-gallery-thumbnails">
-<img alt="Slide 1" aria-label="Slide 1" data-image="./assets/img/A7S00312.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5510204081632653,0.5213068181818182" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00312.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00312.jpg" srcset="./assets/img/A7S00312.jpg-01828fa0.jpg 100w, ./assets/img/A7S00312.jpg-dfb994b4.jpg 300w, ./assets/img/A7S00312.jpg-b727cfba.jpg 500w, ./assets/img/A7S00312.jpg-d3017de4.jpg 750w, ./assets/img/A7S00312.jpg-72c726af.jpg 1000w, ./assets/img/A7S00312.jpg-c707e0fa.jpg 1500w, ./assets/img/A7S00312.jpg-7d064cac.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 2" aria-label="Slide 2" data-image="./assets/img/A7S00316.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00316.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00316.jpg" srcset="./assets/img/A7S00316.jpg-9ff32ed0.jpg 100w, ./assets/img/A7S00316.jpg-a74c3f4e.jpg 300w, ./assets/img/A7S00316.jpg-67a12120.jpg 500w, ./assets/img/A7S00316.jpg-bf4145ac.jpg 750w, ./assets/img/A7S00316.jpg-d26b417b.jpg 1000w, ./assets/img/A7S00316.jpg-25b7310a.jpg 1500w, ./assets/img/A7S00316.jpg-6f8edb80.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-<img alt="Slide 3" aria-label="Slide 3" data-image="./assets/img/A7S00331.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-loader="sqs" data-src="./assets/img/A7S00331.jpg" data-type="image" decoding="async" elementtiming="system-gallery-thumbnail" height="119" loading="lazy" role="button" sizes="178px" src="./assets/img/A7S00331.jpg" srcset="./assets/img/A7S00331.jpg-7d8035e8.jpg 100w, ./assets/img/A7S00331.jpg-5d86d43c.jpg 300w, ./assets/img/A7S00331.jpg-baed53ac.jpg 500w, ./assets/img/A7S00331.jpg-8b2a940e.jpg 750w, ./assets/img/A7S00331.jpg-30a39279.jpg 1000w, ./assets/img/A7S00331.jpg-bda8ae87.jpg 1500w, ./assets/img/A7S00331.jpg-91a41971.jpg 2500w" style="display:block" tabindex="0" width="178"/>
-</div>
-</div></div></div><div class="col sqs-col-8 span-8"><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-border-radii='{"topLeft":{"unit":"px","value":0.0},"topRight":{"unit":"px","value":0.0},"bottomLeft":{"unit":"px","value":0.0},"bottomRight":{"unit":"px","value":0.0}}' data-sqsp-block="text" id="block-8df936b5d19a6d5fe53c"><div class="sqs-block-content">
-<div class="sqs-html-content" data-sqsp-text-block-content="">
-<p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h1 style="white-space:pre-wrap;">Live Room B/Iso Booth:  </h1><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 data-rte-preserve-empty="true" style="white-space:pre-wrap;"></h2><h2 style="white-space:pre-wrap;">A live room built for one.  Perfect for the vocalist who wants to perform live alongside her band.<strong>  </strong></h2>
-</div>
-</div></div></div></div><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-horizontalrule horizontalrule-block" data-block-css='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.styles.css"]' data-block-scripts='["https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.horizontalrule/a5f3f37f-59b8-407b-a918-612176f66206_447/website.components.horizontalrule.visitor.js"]' data-block-type="1337" data-definition-name="website.components.horizontalrule" data-sqsp-block="line" data-website-component-id="7595dbc524619bc5dab9" id="block-7595dbc524619bc5dab9"><div class="sqs-block-content">
-<div>
-<hr/>
-<style class="transform-overrides-vars">
-</style>
-</div>
-</div></div><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-border-radii='{"topLeft":{"unit":"px","value":0.0},"topRight":{"unit":"px","value":0.0},"bottomLeft":{"unit":"px","value":0.0},"bottomRight":{"unit":"px","value":0.0}}' data-sqsp-block="text" id="block-5d6bc14c030e089b0804"><div class="sqs-block-content">
-<div class="sqs-html-content" data-sqsp-text-block-content="">
-<p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h1 style="white-space:pre-wrap;">Also Featuring: </h1><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h2 style="white-space:pre-wrap;"><strong>Amp Closet</strong>:  An acoustically dead and isolated space for amps of any size.  Feed up to two amps with two separate signals from any source in any other room.  Or for more ambiance, open the door and experiment with distance miking.  Hear your amp like never before.  </h2><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h2 style="white-space:pre-wrap;"><strong>Kitchen/Lounge</strong>:  When you want to unwind.  Let the tri sectional couch and Keurig melt your worries. Olivia’s favorite room.    </h2><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h2 style="white-space:pre-wrap;"><strong>Outdoor deck</strong>:  Take a deep breath, unwind and let the trees work their magic.  </h2><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" style="white-space:pre-wrap;"><strong>Bathroom: </strong>There is a tub so guess you could take a bath if you really wanted?<strong> </strong></p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><p class="" data-rte-preserve-empty="true" style="white-space:pre-wrap;"></p><h2 style="white-space:pre-wrap;"><strong>Parking for 3 cars</strong></h2>
-</div>
-</div></div></div></div></div>
-</div>
-<figure class="Index-page-image" data-parallax-image-wrapper="">
-<img alt="A7S00186.jpg" data-image="./assets/img/A7S00186.jpg" data-image-dimensions="2500x1670" data-image-focal-point="0.5,0.5" data-load="false" data-src="./assets/img/A7S00186.jpg"/>
-</figure>
+<script>
+(function(){
+  if (window.__npStudioV2) return; window.__npStudioV2 = 1;
+  var slides = document.querySelectorAll('.np-studio-v2 .np-slide');
+  slides.forEach(function(sl){
+    var imgs = sl.querySelectorAll('img');
+    var dots = sl.querySelectorAll('.np-dots span');
+    var i = 0;
+    setInterval(function(){
+      imgs[i].classList.remove('np-on'); dots[i].classList.remove('np-on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('np-on'); dots[i].classList.add('np-on');
+    }, 4000);
+  });
+  var ov = null, im = null, list = [], idx = 0;
+  function close(){ if (ov) ov.style.display = 'none'; }
+  function open(items, i){
+    list = items; idx = i;
+    if (!ov){
+      ov = document.createElement('div'); ov.className = 'np-lightbox';
+      im = document.createElement('img'); ov.appendChild(im); document.body.appendChild(ov);
+      ov.addEventListener('click', function(e){ if (!im.contains(e.target)) close(); });
+      document.addEventListener('keydown', function(e){
+        if (!ov || ov.style.display !== 'flex' || !list.length) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight'){ idx = (idx + 1) % list.length; im.src = list[idx]; }
+        else if (e.key === 'ArrowLeft'){ idx = (idx - 1 + list.length) % list.length; im.src = list[idx]; }
+      });
+    }
+    im.src = list[idx]; ov.style.display = 'flex';
+  }
+  document.querySelectorAll('.np-studio-v2 .np-slide').forEach(function(sl){
+    var items = [].slice.call(sl.querySelectorAll('img')).map(function(x){ return x.src; });
+    sl.addEventListener('click', function(e){
+      var img = e.target.closest('img'); if (!img) return;
+      open(items, Math.max(0, [].indexOf.call(sl.querySelectorAll('img'), img)));
+    });
+  });
+})();
+</script>
 </section>
+
 <section class="Index-page Index-page--has-image" data-collection-id="5bd8d0370ebbe87afc2e22cf" data-edit-main-image="Background" data-parallax-id="5bd8d0370ebbe87afc2e22cf" data-parallax-original-element="" id="gallery-1">
 <div class="Index-page-content sqs-alternate-block-style-container">
 <div class="sqs-layout sqs-grid-12 columns-12" data-type="page" data-updated-on="1540940548635" id="page-5bd8d0370ebbe87afc2e22cf"><div class="row sqs-row"><div class="col sqs-col-12 span-12"><div class="sqs-block html-block sqs-block-html" data-block-type="2" data-sqsp-block="text" id="block-a2eb9f5bcbcc7ab35b8d"><div class="sqs-block-content">
