@@ -1,0 +1,82 @@
+name: Loud Like Livi navigation
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: np-livi-nav
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update site menus
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYLIVI'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+
+          LABEL='Loud Like Livi'
+          FILES=('index.html','new-index.html')
+          STUDIO_LINK='<p class="np-studio-gallery-link"><a href="#gallery-1" style="color:inherit;text-decoration:underline">View the studio gallery</a></p>'
+
+          class Scan(HTMLParser):
+              def __init__(self,s):
+                  super().__init__(); self.ids=set(); self.feed(s); self.close()
+              def handle_starttag(self,tag,attrs):
+                  attrs=dict(attrs)
+                  if 'id' in attrs: self.ids.add(attrs['id'])
+
+          def menu(s, cls, mobile):
+              pat=re.compile(r'(<nav\b[^<>]*\bclass="'+cls+r'"[^<>]*>)(.*?)(</nav>)',re.S)
+              def change(m):
+                  body=m[2]; anchor=re.compile(r'<a\b[^<>]*\bhref="(#(?:livi|gallery-1|studio))"[^<>]*>\s*([^<>]+?)\s*</a>')
+                  links={}
+                  for a in anchor.finditer(body):
+                      assert a[1] not in links, 'Duplicate menu links'; links[a[1]]=a
+                  gallery=links.get('#gallery-1'); livi=links.get('#livi'); studio=links.get('#studio')
+                  assert studio and (gallery or livi), 'Unexpected menu markup'
+                  template=livi or (gallery if mobile else studio)
+                  new=re.sub(r'href="[^"]+"','href="#livi"',template[0],count=1)
+                  new=re.sub(r'>\s*[^<>]+?\s*</a>',f'>{LABEL}</a>',new,count=1)
+                  if livi: body=body.replace(livi[0],new,1)
+                  elif mobile: body=body.replace(gallery[0],new,1)
+                  else: body=body.replace(studio[0],studio[0]+'\n      '+new,1)
+                  if mobile and gallery and livi: body=body.replace(gallery[0],'',1)
+                  result=[(a[1],a[2].strip()) for a in anchor.finditer(body)]
+                  assert result.count(('#livi',LABEL))==1
+                  assert sum(h=='#gallery-1' for h,_ in result)==(0 if mobile else 1)
+                  return m[1]+body+m[3]
+              s,n=pat.subn(change,s); assert n==1,cls
+              return s
+
+          def patch(s):
+              assert {'livi','studio','gallery-1'} <= Scan(s).ids
+              s=menu(s,'Mobile-overlay-nav Mobile-overlay-nav--primary',True)
+              s=menu(s,'Header-nav Header-nav--primary',False)
+              if STUDIO_LINK not in s:
+                  marker=r'(<div class="np-box np-intro">\s*<p>[^<>]+</p>\s*<p>[^<>]+</p>)(\s*</div>)'
+                  s,n=re.subn(marker,lambda m:m[1]+'\n    '+STUDIO_LINK+m[2],s); assert n==1, 'Studio intro changed'
+              assert s.count(STUDIO_LINK)==1
+              return s
+
+          originals={p:Path(p).read_bytes() for p in FILES}
+          updates={p:patch(b.decode('utf-8')).encode('utf-8') for p,b in originals.items()}
+          for p,b in updates.items():
+              if b!=originals[p]: Path(p).write_bytes(b); print('Updated',p)
+          PYLIVI
+          git diff --check
+          git add -- index.html new-index.html
+          if git diff --cached --quiet; then
+            echo 'Nothing to commit'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Give Loud Like Livi a full navigation label'
+          git push origin HEAD:refs/heads/main
