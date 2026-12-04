@@ -7,80 +7,168 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tile-fit CSS + gallery/studio lightbox
+      - name: Rebuild studio section (glass boxes, full-width slideshows)
         run: |
           python3 - <<'EOF'
-          import glob
-          OLD_CSS = '<style>#gallery-1 .thumb-image{opacity:1 !important}</style>'
-          NEW_CSS = ('<style>#gallery-1 .image-slide-anchor{position:relative;overflow:hidden}'
-                     '#gallery-1 .thumb-image{opacity:1 !important;position:absolute !important;'
-                     'top:0 !important;left:0 !important;width:100% !important;height:100% !important;'
-                     'object-fit:cover !important}</style>')
-          LIGHTBOX = """<script>
+          import glob, re
+          NEW = """<section class="Index-page Index-page--has-image np-studio-v2" id="studio">
+          <style>
+          .np-studio-v2{
+            position:relative;
+            padding:90px 24px 110px;
+            font-family:"futura-pt","Futura","Century Gothic",sans-serif;
+            color:#fff;
+            background:
+              linear-gradient(rgba(6,20,40,.45), rgba(6,20,40,.55)),
+              url("./assets/img/A7S00186.jpg") center / cover no-repeat fixed;
+          }
+          .np-studio-v2 .np-wrap{max-width:760px;margin:0 auto}
+          .np-studio-v2 .np-kicker{text-align:center;font-size:13px;letter-spacing:.42em;color:#ffc414;text-transform:uppercase;margin-bottom:14px}
+          .np-studio-v2 h2.np-title{text-align:center;font-size:clamp(34px,5vw,44px);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+          .np-studio-v2 .np-rule{width:64px;height:3px;background:#f8821b;margin:0 auto 44px;border:none;border-radius:2px}
+          .np-studio-v2 .np-box{background:rgba(6,25,55,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:30px 36px;margin:0 auto 26px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+          .np-studio-v2 .np-box p{font-size:19px;line-height:1.6;text-align:left;font-weight:400;margin:0}
+          .np-studio-v2 .np-intro p + p{margin-top:14px}
+          .np-studio-v2 .np-room{margin-bottom:44px}
+          .np-studio-v2 .np-slide{position:relative;width:100%;height:440px;border-radius:12px;overflow:hidden;margin:0 auto 26px;box-shadow:0 12px 40px rgba(0,0,0,.45);cursor:zoom-in}
+          .np-studio-v2 .np-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+          .np-studio-v2 .np-slide img.np-on{opacity:1}
+          .np-studio-v2 .np-dots{position:absolute;right:18px;bottom:16px;display:flex;gap:8px;z-index:2}
+          .np-studio-v2 .np-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+          .np-studio-v2 .np-dots span.np-on{background:#fff}
+          .np-studio-v2 .np-box h3{color:#f8821b;font-size:27px;font-weight:500;letter-spacing:.02em;margin:0 0 14px}
+          .np-studio-v2 .np-box h3 .np-c{color:#ffc414}
+          .np-studio-v2 .np-features p{margin-bottom:18px}
+          .np-studio-v2 .np-features p:last-child{margin-bottom:0}
+          .np-studio-v2 .np-features b{color:#fff;font-weight:600}
+          .np-studio-v2 .np-features b::after{content:":";color:#ffc414}
+          .np-studio-v2 .np-features .np-parking{font-weight:600;letter-spacing:.02em}
+          .np-lightbox{position:fixed;inset:0;background:rgba(10,10,10,.93);z-index:2147483000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+          .np-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain}
+          @media (max-width:640px){
+            .np-studio-v2{padding:64px 14px 80px}
+            .np-studio-v2 .np-box{padding:24px 22px}
+            .np-studio-v2 .np-slide{height:260px}
+          }
+          </style>
+          <div class="np-wrap">
+            <p class="np-kicker">The Space</p>
+            <h2 class="np-title">Studio</h2>
+            <hr class="np-rule">
+            <div class="np-box np-intro">
+              <p>Designed in conjunction with Lou Clark of Sonic Space and Rob Pemberton of Audire Designs, we built a space that feels like a creative destination.</p>
+              <p>Great acoustics, deep flexibility and a laid back vibe - Nothing Productions is all about getting great work done in a comfortable and creative environment.</p>
+            </div>
+            <div class="np-room">
+              <div class="np-slide" data-full="0">
+                <img src="./assets/img/A7S00268.jpg" alt="Control Room">
+                <img src="./assets/img/A7S00271.jpg" alt="Control Room detail">
+                <img src="./assets/img/A7S00272.jpg" alt="Control Room outboard gear">
+                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+              </div>
+              <div class="np-box">
+                <h3>Control Room<span class="np-c">:</span></h3>
+                <p>The heart of the studio. Featuring a 24 channel Speck Lilo board, flexible outboard gear collection including an integrated guitar pedal mixing system, a patch bay that allows for incredible signal routing flexibility and innovative monitoring system from Genelec. Designed for workflow and total creative confidence.</p>
+              </div>
+            </div>
+            <div class="np-room">
+              <div class="np-slide" data-full="0">
+                <img src="./assets/img/A7S00324.jpg" alt="Live Room A">
+                <img src="./assets/img/A7S00329.jpg" alt="Live Room A tracking">
+                <img src="./assets/img/IMG_0416.jpg" alt="Live Room A lights">
+                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+              </div>
+              <div class="np-box">
+                <h3>Live Room A<span class="np-c">:</span></h3>
+                <p>A comfortable space for up to 4 people with gear. Acoustics that can change from dead to live, a decoupled drum stage, an overhead hanging mic system to cut back on clutter, an integrated PA for practice and a customizable LED lighting system.</p>
+              </div>
+            </div>
+            <div class="np-room">
+              <div class="np-slide" data-full="0">
+                <img src="./assets/img/A7S00312.jpg" alt="Live Room B / Iso Booth">
+                <img src="./assets/img/A7S00316.jpg" alt="Iso Booth exterior">
+                <img src="./assets/img/A7S00331.jpg" alt="Iso Booth detail">
+                <div class="np-dots"><span class="np-on"></span><span></span><span></span></div>
+              </div>
+              <div class="np-box">
+                <h3>Live Room B/Iso Booth<span class="np-c">:</span></h3>
+                <p>A live room built for one. Perfect for the vocalist who wants to perform live alongside her band.</p>
+              </div>
+            </div>
+            <div class="np-box np-features">
+              <h3>Also Featuring<span class="np-c">:</span></h3>
+              <p><b>Amp Closet</b> An acoustically dead and isolated space for amps of any size. Feed up to two amps with two separate signals from any source in any other room. Or for more ambiance, open the door and experiment with distance miking. Hear your amp like never before.</p>
+              <p><b>Kitchen/Lounge</b> When you want to unwind. Let the tri sectional couch and Keurig melt your worries. Olivia&rsquo;s favorite room.</p>
+              <p><b>Outdoor deck</b> Take a deep breath, unwind and let the trees work their magic.</p>
+              <p class="np-parking">Parking for 3 cars</p>
+            </div>
+          </div>
+          <script>
           (function(){
-          if (window.__npLightbox) return; window.__npLightbox = 1;
-          var ov = null, im = null, idx = 0, list = [];
-          function ensure(){
-            if (ov) return;
-            ov = document.createElement('div');
-            ov.id = 'np-lightbox';
-            ov.style.cssText = 'position:fixed;inset:0;background:rgba(10,10,10,.93);z-index:2147483000;display:none;align-items:center;justify-content:center;cursor:zoom-out';
-            im = document.createElement('img');
-            im.style.cssText = 'max-width:94vw;max-height:94vh;object-fit:contain';
-            ov.appendChild(im);
-            document.body.appendChild(ov);
-            ov.addEventListener('click', function(e){ if (!im.contains(e.target)) close(); });
-          }
-          function close(){ ov.style.display = 'none'; im.src = ''; }
-          function open(items, i){
-            list = items; idx = i; ensure();
-            im.src = list[idx]; ov.style.display = 'flex';
-          }
-          function galleryItems(){ return [].slice.call(document.querySelectorAll('#gallery-1 a.image-slide-anchor[href]')).map(function(a){ return a.href; }); }
-          function studioItems(){ return [].slice.call(document.querySelectorAll('#studio .sqs-gallery-block-slide img.thumb-image')).map(function(i){ return i.getAttribute('data-src') || i.currentSrc || i.src; }); }
-          document.addEventListener('click', function(e){
-            var a = e.target.closest ? e.target.closest('#gallery-1 a.image-slide-anchor[href]') : null;
-            if (a){
-              e.preventDefault(); e.stopImmediatePropagation();
-              var items = galleryItems();
-              open(items, Math.max(0, items.indexOf(a.href)));
-              return;
+            if (window.__npStudioV2) return; window.__npStudioV2 = 1;
+            var slides = document.querySelectorAll('.np-studio-v2 .np-slide');
+            slides.forEach(function(sl){
+              var imgs = sl.querySelectorAll('img');
+              var dots = sl.querySelectorAll('.np-dots span');
+              var i = 0;
+              setInterval(function(){
+                imgs[i].classList.remove('np-on'); dots[i].classList.remove('np-on');
+                i = (i + 1) % imgs.length;
+                imgs[i].classList.add('np-on'); dots[i].classList.add('np-on');
+              }, 4000);
+            });
+            var ov = null, im = null, list = [], idx = 0;
+            function close(){ if (ov) ov.style.display = 'none'; }
+            function open(items, i){
+              list = items; idx = i;
+              if (!ov){
+                ov = document.createElement('div'); ov.className = 'np-lightbox';
+                im = document.createElement('img'); ov.appendChild(im); document.body.appendChild(ov);
+                ov.addEventListener('click', function(e){ if (!im.contains(e.target)) close(); });
+                document.addEventListener('keydown', function(e){
+                  if (!ov || ov.style.display !== 'flex' || !list.length) return;
+                  if (e.key === 'Escape') close();
+                  else if (e.key === 'ArrowRight'){ idx = (idx + 1) % list.length; im.src = list[idx]; }
+                  else if (e.key === 'ArrowLeft'){ idx = (idx - 1 + list.length) % list.length; im.src = list[idx]; }
+                });
+              }
+              im.src = list[idx]; ov.style.display = 'flex';
             }
-            var t = e.target;
-            if (t && t.tagName === 'IMG' && t.classList.contains('thumb-image') && t.closest('#studio') && !t.closest('.sqs-gallery-design-strip') && t.closest('.sqs-gallery-block-slide')){
-              e.preventDefault(); e.stopImmediatePropagation();
-              var items = studioItems();
-              var src = t.getAttribute('data-src') || t.currentSrc || t.src;
-              open(items, Math.max(0, items.indexOf(src)));
-            }
-          }, true);
-          document.addEventListener('keydown', function(e){
-            if (!ov || ov.style.display !== 'flex' || !list.length) return;
-            if (e.key === 'Escape'){ close(); }
-            else if (e.key === 'ArrowRight'){ idx = (idx + 1) % list.length; im.src = list[idx]; }
-            else if (e.key === 'ArrowLeft'){ idx = (idx - 1 + list.length) % list.length; im.src = list[idx]; }
-          });
+            document.querySelectorAll('.np-studio-v2 .np-slide').forEach(function(sl){
+              var items = [].slice.call(sl.querySelectorAll('img')).map(function(x){ return x.src; });
+              sl.addEventListener('click', function(e){
+                var img = e.target.closest('img'); if (!img) return;
+                open(items, Math.max(0, [].indexOf.call(sl.querySelectorAll('img'), img)));
+              });
+            });
           })();
-          </script>"""
+          </script>
+          </section>
+          """
           for path in sorted(glob.glob('*.html')):
               s = open(path, encoding='utf-8').read()
-              changed = []
-              if 'image-slide-anchor{position:relative' not in s:
-                  if OLD_CSS in s:
-                      s = s.replace(OLD_CSS, NEW_CSS, 1); changed.append('tile-fit-css')
-                  else:
-                      raise SystemExit('unexpected gallery style state in ' + path)
-              if 'np-lightbox' not in s:
-                  assert '<head>' in s, path
-                  s = s.replace('<head>', '<head>' + LIGHTBOX, 1); changed.append('lightbox')
-              if changed:
-                  open(path, 'w', encoding='utf-8').write(s)
-                  print('patched', path, changed)
-              else:
-                  print('already done', path)
+              if 'np-studio-v2' in s:
+                  print('already rebuilt', path)
+                  continue
+              i = s.find('id="studio"')
+              if i == -1:
+                  continue
+              start = s.rfind('<section', 0, i)
+              end = s.find('</section>', i) + len('</section>')
+              sec_before = len(re.findall(r'<section\b', s))
+              close_before = len(re.findall(r'</section>', s))
+              ns = s[:start] + NEW + s[end:]
+              assert ns.count('id="studio"') == 1, path
+              assert len(re.findall(r'<section\b', ns)) == sec_before, path
+              assert len(re.findall(r'</section>', ns)) == close_before, path
+              assert 'Bathroom' not in ns, path
+              assert ns.count('<img') == len(re.findall(r'<img\b[^>]*>', ns)), 'unclosed img in ' + path
+              open(path, 'w', encoding='utf-8').write(ns)
+              print('rebuilt studio section in', path)
+
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.html
-          git diff --cached --quiet || git commit -m "Gallery + studio lightbox, tile-fit CSS"
+          git diff --cached --quiet || git commit -m "Studio section redesign: boxed text, full-width room slideshows"
           git push
