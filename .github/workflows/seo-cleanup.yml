@@ -1,0 +1,123 @@
+name: SEO cleanup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: np-seo-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and apply the cleanup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYSEO'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          import xml.etree.ElementTree as ET
+
+          BASE = 'https://nothingproductions.xyz'
+          GEAR = ('new-index-1', 'new-index-2', 'outboard-gear-index')
+          SECONDARY = GEAR + ('software-index', 'olivia-index')
+          HTML = ('index.html', 'new-index.html') + tuple(x + '.html' for x in SECONDARY)
+          TARGETS = ('about', 'portfolio-1', 'gear', 'studio', 'gallery-1', 'contact-1')
+          NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+
+          class ReadPage(HTMLParser):
+              def __init__(self, text):
+                  super().__init__()
+                  self.ids, self.links, self.canon, self.og = set(), [], [], []
+                  self.feed(text)
+                  self.close()
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if 'id' in attrs:
+                      self.ids.add(attrs['id'])
+                  if tag == 'a' and 'href' in attrs:
+                      self.links.append(attrs['href'])
+                  if tag == 'link' and attrs.get('rel') == 'canonical':
+                      self.canon.append(attrs.get('href'))
+                  if tag == 'meta' and attrs.get('property') == 'og:url':
+                      self.og.append(attrs.get('content'))
+
+          def set_url(text, filename, prop, desired, allowed):
+              pattern = {'canonical': r'(<link href=")([^"<>]+)(" rel="canonical"\s*/?>)',
+                         'og:url': r'(<meta content=")([^"<>]+)(" property="og:url"\s*/?>)'}[prop]
+              def repl(m):
+                  if m[2] not in {*allowed, desired}:
+                      raise ValueError(f'{filename}: unexpected {prop}')
+                  return m[1] + desired + m[3]
+              text, count = re.subn(pattern, repl, text)
+              if count != 1:
+                  raise ValueError(f'{filename}: expected exactly one {prop}, got {count}')
+              return text
+
+          def fix_links(text):
+              pattern = re.compile(r'(<a\b[^<>]*?\bhref=")([^"<>]+)(")', re.I)
+              mapping = {'index.html': '/', './ew-page': '/#gear'}
+              mapping.update({f'new-index.html#{k}': f'/#{k}' for k in TARGETS})
+              return pattern.sub(lambda m: m[1] + mapping.get(m[2], m[2]) + m[3], text)
+
+          def main():
+              inputs = {name: Path(name).read_bytes().decode('utf-8') for name in (*HTML, 'sitemap.xml')}
+              edits = {}
+              for name in HTML:
+                  original = inputs[name]
+                  prefix = Path(name).stem
+                  desired = BASE + ('/' if name in ('index.html', 'new-index.html') else '/' + name)
+                  allowed = {
+                      'index.html': {BASE + '/'},
+                      'new-index.html': {BASE + '/new-index.html'},
+                  }.get(name, {'https://www.nothingproductions.xyz/' + prefix})
+                  text = set_url(original, name, 'canonical', desired, allowed)
+                  text = set_url(text, name, 'og:url', desired, allowed)
+                  if name == 'index.html':
+                      old = '<title>Nothing Productions</title>'
+                      new = '<title>Nothing Productions | Music Production &amp; Recording</title>'
+                      if text.count(old) + text.count(new) != 1:
+                          raise ValueError('Homepage title changed; review before applying')
+                      text = text.replace(old, new, 1)
+                  text = fix_links(text)
+                  page = ReadPage(text)
+                  assert page.canon == [desired] and page.og == [desired], name
+                  assert not any(h in ('index.html', './ew-page') or h.startswith('new-index.html#') for h in page.links), name
+                  edits[name] = text
+              home = ReadPage(edits['index.html'])
+              assert set(TARGETS) <= home.ids, 'Homepage navigation targets missing'
+              for stem in GEAR:
+                  assert '/#gear' in ReadPage(edits[stem + '.html']).links, stem
+              current = ET.fromstring(inputs['sitemap.xml'])
+              tag = lambda name: f'{{{NS}}}{name}'
+              assert current.tag == tag('urlset') and all(x.tag == tag('url') and len(x) == 1 and x[0].tag == tag('loc') for x in current), 'Unexpected sitemap structure'
+              urls = [BASE + '/', *(BASE + '/' + n + '.html' for n in (*GEAR, 'olivia-index'))]
+              old_allowed = set(urls) | {BASE + '/' + n for n in ('new-index', *SECONDARY)} | {BASE + '/software-index.html', BASE + '/new-index.html'}
+              assert all(x[0].text in old_allowed for x in current), 'Unexpected sitemap URL; review before replacing'
+              edits['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n' + f'<urlset xmlns="{NS}">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
+              assert [x[0].text for x in ET.fromstring(edits['sitemap.xml'])] == urls
+              for name, text in edits.items():
+                  if text != inputs[name]:
+                      Path(name).write_bytes(text.encode('utf-8'))
+                      print('Updated', name)
+                  else:
+                      print('Unchanged', name)
+
+          if __name__ == '__main__':
+              main()
+          PYSEO
+          git diff --check
+          git add -- index.html new-index.html new-index-1.html new-index-2.html outboard-gear-index.html software-index.html olivia-index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo 'Nothing to commit'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'SEO cleanup: align canonical URLs and repair gear navigation'
+          git push origin HEAD:refs/heads/main
