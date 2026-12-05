@@ -1,28 +1,79 @@
-name: Follow label fix
+name: Livi colors, heading fonts, nav order
 on:
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: np-follow-label
+  group: np-livi-colors
 jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Shorten follow label
+      - name: Recolor Livi, unify heading fonts, fix side nav, drop software block
         run: |
           set -euo pipefail
           python3 - <<'PYNP'
+          import re
           from pathlib import Path
-          for name in ('index.html', 'new-index.html'):
-              p = Path(name)
-              t = p.read_text()
-              assert t.count('<p>Follow Loud Like Livi</p>') == 1, name
-              p.write_text(t.replace('<p>Follow Loud Like Livi</p>', '<p>Follow</p>'))
+          subs=[
+           ('color:#8b3b00!important','color:#e06a10!important'),
+           ('color:#813800!important','color:#e06a10!important'),
+           ('.np-livi-follow p {font-size:12px;','.np-livi-follow p {font-size:13px;'),
+           ('font-size:17px;line-height:1.6;max-width:640px;','font-size:20px;line-height:1.5;max-width:640px;'),
+           ('background:#061f42!important;box-shadow:0 0 0 1px #061f42;','background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.55);'),
+          ]
+          LIVI_ITEM='''
+          <a class="Index-nav-item" href="#livi">
+          <div class="Index-nav-indicator"></div>
+          <div class="Index-nav-text"><span>Loud Like Livi</span></div>
+          </a>
+          '''
+          def dedent(s):
+              return re.sub(r'^          ','',s,flags=re.M)
+          LIVI_ITEM=dedent(LIVI_ITEM)
+          def remove_block(t, marker):
+              i=t.index(marker)
+              st=t.rfind('<div class="sqs-block',0,i)
+              d=0;k=st
+              while True:
+                  m=re.search(r'<div\b|</div>',t[k:])
+                  tok=m.group(0);k+=m.start()
+                  if tok=='<div':d+=1
+                  else:
+                      d-=1
+                      if d==0:return t[:st]+t[k+len('</div>'):]
+                  k+=len(tok)
+          def fix_nav(t):
+              n0=t.index('class="Index-nav"'); n1=t.index('</nav>',n0)
+              nav=t[n0:n1]
+              g0=nav.index('href="#gallery-1"'); gs=nav.rfind('<a ',0,g0); ge=nav.index('</a>',g0)+4
+              assert '<span>Gallery</span>' in nav[gs:ge]
+              nav=nav[:gs]+nav[ge:]
+              assert 'href="#livi">' not in nav
+              m0=nav.index('href="#portfolio-1"'); ms=nav.rfind('<a ',0,m0)
+              nav=nav[:ms]+LIVI_ITEM+nav[ms:]
+              return t[:n0]+nav+t[n1:]
+          for name in ('index.html','new-index.html'):
+              p=Path(name); t=p.read_text()
+              for old,new in subs:
+                  assert t.count(old)==1,(name,old[:40]); t=t.replace(old,new)
+              a=t.index('<div class="np-livi-links">'); b=t.index('</div>',a)
+              seg=t[a:b]
+              assert seg.count('%23272727')>0
+              t=t[:a]+seg.replace('%23272727','%231e8f96')+t[b:]
+              assert 'h1,h2,h3{font-family:' not in t
+              s0=t.index('<style id="np-livi-polish"'); s1=t.index('</style>',s0)
+              add='\nh1,h2,h3{font-family:"futura-pt","Futura","Century Gothic",sans-serif!important;}\n#livi .np-livi-follow p{color:#e06a10!important;}\n'
+              t=t[:s1]+add+t[s1:]
+              t=remove_block(t,'Software:</strong>')
+              t=remove_block(t,'software-index.html')
+              assert 'Software:' not in t and 'software-index.html' not in t
+              t=fix_nav(t)
+              p.write_text(t)
           PYNP
           git add -- index.html new-index.html
           if git diff --cached --quiet; then echo 'Nothing to commit'; exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Shorten follow label'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Livi colors, unified heading fonts, side nav order, remove software block'
           git push origin HEAD:refs/heads/main
