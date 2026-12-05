@@ -15,18 +15,27 @@ jobs:
       - name: Patch
         run: |
           python3 - <<'PYNP'
-          RULE='.Index-nav .Index-nav-text,.Index-nav .Index-nav-text span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55);}'
+          RULE='.Index-nav .Index-nav-text,.Index-nav .Index-nav-text span{color:#f8821b!important;text-shadow:0 1px 3px rgba(0,0,0,.55);}'
+          H2REV='h2{font-family:"runda",serif!important;}.np-section-heading,.np-livi-heading,.np-studio-v2 h2.np-title{font-family:"futura-pt","Futura","Century Gothic",sans-serif!important;}'
+          TITLE='.np-studio-v2 h2.np-title{font-weight:600!important;letter-spacing:.12em;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 15px rgba(14,9,6,.75);}'
           for f in ('index.html','new-index.html'):
               t=open(f).read()
-              if RULE in t:
+              changed=[]
+              if RULE in t and TITLE in t:
                   print(f,'already patched'); continue
               marker='<style id="np-livi-polish">'
               assert marker in t, f
               i=t.index(marker); j=t.index('</style>',i)
-              assert RULE not in t[i:j]
-              t=t[:j]+RULE+t[j:]
+              if RULE not in t:
+                  t=t[:j]+RULE+t[j:]; changed.append('navtext')
+              if H2REV not in t:
+                  t=t[:j]+H2REV+t[j:]; changed.append('h2-revert')
+              sm=t.index('<section class="Index-page Index-page--has-image np-studio-v2"')
+              sj=t.index('</style>',sm)
+              if TITLE not in t:
+                  t=t[:sj]+TITLE+t[sj:]; changed.append('studio title')
               open(f,'w').write(t)
-              print(f,'patched')
+              print(f,'patched:',changed)
           PYNP
       - name: Commit
         run: |
